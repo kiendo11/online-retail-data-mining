@@ -1,0 +1,5 @@
+,0
+C invoices,9288
+Quantity <= 0,10624
+UnitPrice <= 0,2517
+Missing CustomerID,135080
