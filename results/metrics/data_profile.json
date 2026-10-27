@@ -1,0 +1,74 @@
+{
+  "input_sha256": "5c1b5517919301b1da060b3dc486614f487da43515a9b2a52709e2b04d5da575",
+  "encoding": "cp1252",
+  "python": "3.12.10",
+  "pandas": "3.0.6",
+  "numpy": "2.5.4",
+  "matplotlib": "3.11.2",
+  "raw": {
+    "rows": 541909,
+    "columns": 8,
+    "dtypes": {
+      "InvoiceNo": "string",
+      "StockCode": "string",
+      "Description": "string",
+      "Quantity": "int64",
+      "InvoiceDate": "str",
+      "UnitPrice": "float64",
+      "CustomerID": "string",
+      "Country": "string"
+    },
+    "missing": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 1454,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 135080,
+      "Country": 0
+    },
+    "duplicates": 5268,
+    "customers": 4372,
+    "invoices": 25900,
+    "products": 4070
+  },
+  "clean": {
+    "rows": 522571,
+    "columns": 9,
+    "dtypes": {
+      "InvoiceNo": "string",
+      "StockCode": "string",
+      "Description": "string",
+      "Quantity": "int64",
+      "InvoiceDate": "datetime64[us]",
+      "UnitPrice": "float64",
+      "CustomerID": "string",
+      "Country": "string",
+      "LineAmount": "float64"
+    },
+    "missing": {
+      "InvoiceNo": 0,
+      "StockCode": 0,
+      "Description": 0,
+      "Quantity": 0,
+      "InvoiceDate": 0,
+      "UnitPrice": 0,
+      "CustomerID": 131418,
+      "Country": 0,
+      "LineAmount": 0
+    },
+    "duplicates": 0,
+    "customers": 4334,
+    "invoices": 19773,
+    "products": 3913
+  },
+  "date_min": "2010-12-01 08:26:00",
+  "date_max": "2011-12-09 12:50:00",
+  "invalid_customer_ids": 0,
+  "clean_missing_description": 0,
+  "invoice_multiple_known_customers": 0,
+  "invoice_multiple_dates": 42,
+  "stockcodes_multiple_descriptions": 217,
+  "output": "data/processed/cleaned_transactions.csv"
+}

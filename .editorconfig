@@ -1,0 +1,4 @@
+root = true
+
+[*.{py,md,ipynb,txt}]
+charset = utf-8

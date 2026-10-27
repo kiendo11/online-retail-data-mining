@@ -57,4 +57,20 @@ pip install -r requirements.txt
 3. Clustering và Association Rule Mining sử dụng cùng phiên bản dữ liệu sạch; Quý tích hợp, Quân Văn đánh giá cuối kỳ.
 4. Mỗi người làm việc trên branch riêng và tạo Pull Request vào `main`.
 
-> Các lệnh chạy pipeline sẽ được cập nhật khi các script thực sự được triển khai. Xem `AGENTS.md` để biết giao diện dữ liệu và quy tắc kỹ thuật.
+> Lệnh chạy Data Processing được trình bày bên dưới. Xem `AGENTS.md` để biết giao diện dữ liệu và quy tắc kỹ thuật.
+
+## Chạy Data Processing
+
+Từ thư mục gốc, sau khi kích hoạt môi trường:
+
+```powershell
+python -m src.data.preprocessing
+python -m unittest discover -s tests -v
+```
+
+Notebook: `notebooks/01_data_processing.ipynb`. Dữ liệu mua hàng sạch:
+`data/processed/cleaned_transactions.csv` (CSV fallback, không cần thêm engine Parquet).
+Nhật ký: `results/metrics/cleaning_audit.csv`; thống kê: `results/metrics/data_profile.json`;
+biểu đồ: `results/figures/`; kết quả thực tế: `reports/data_processing_results.md`.
+Quy tắc, kiểu dữ liệu và giới hạn bàn giao: `reports/data_processing_methodology.md`.
+Không commit các file giao dịch trong `data/`; pipeline chưa xây dựng RFM, ma trận giỏ hàng hoặc thuật toán khai phá.
