@@ -1,0 +1,78 @@
+{
+  "input": "data/processed/customer_rfm.csv",
+  "input_sha256": "3f994964b0067115c8799fa56aa65a002802410793c29e471cf297da4eee2041",
+  "customers": 4334,
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "identifier_excluded_from_features": "CustomerID",
+  "outlier_policy": "retain all customers; no clipping",
+  "fit_scope": "entire customer RFM; descriptive unsupervised segmentation, not a train/test evaluation",
+  "standard_scaler_std_ddof": 0,
+  "versions": {
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1"
+  },
+  "variants": {
+    "standardized": {
+      "steps": [
+        "StandardScaler"
+      ],
+      "mean": [
+        93.22658052607291,
+        4.2459621596677435,
+        2015.9731525149975
+      ],
+      "scale": [
+        100.16376933356385,
+        7.6341079465026045,
+        8902.64657653752
+      ],
+      "variance_ddof0": [
+        10032.780687107384,
+        58.27960413885422,
+        79257116.06673522
+      ],
+      "constant_features": []
+    },
+    "log1p_standardized": {
+      "steps": [
+        "log1p",
+        "StandardScaler"
+      ],
+      "mean": [
+        3.8585236115500465,
+        1.3416390426693907,
+        6.5754950823865705
+      ],
+      "scale": [
+        1.3074120403091507,
+        0.6817041921892889,
+        1.2548717177437758
+      ],
+      "variance_ddof0": [
+        1.7093262431453364,
+        0.4647206056484509,
+        1.5747030279932146
+      ],
+      "constant_features": []
+    }
+  },
+  "outputs": {
+    "standardized": "data/processed/rfm_standardized.csv",
+    "log1p_standardized": "data/processed/rfm_log1p_standardized.csv"
+  },
+  "figures": [
+    "results/figures/clustering_rfm_original.png",
+    "results/figures/clustering_rfm_original.svg",
+    "results/figures/clustering_rfm_log1p_comparison.png",
+    "results/figures/clustering_rfm_log1p_comparison.svg",
+    "results/figures/clustering_rfm_standardized_boxplots.png",
+    "results/figures/clustering_rfm_standardized_boxplots.svg"
+  ],
+  "checks": "finite values, customer alignment, mean/std, inverse transform, CSV roundtrip and unchanged source passed",
+  "selection": "No variant selected before clustering experiments"
+}

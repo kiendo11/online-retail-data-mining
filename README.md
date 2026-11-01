@@ -74,3 +74,86 @@ Nhật ký: `results/metrics/cleaning_audit.csv`; thống kê: `results/metrics/
 biểu đồ: `results/figures/`; kết quả thực tế: `reports/data_processing_results.md`.
 Quy tắc, kiểu dữ liệu và giới hạn bàn giao: `reports/data_processing_methodology.md`.
 Không commit các file giao dịch trong `data/`; pipeline chưa xây dựng RFM, ma trận giỏ hàng hoặc thuật toán khai phá.
+
+## Xây dựng RFM cho Clustering
+
+Sau khi chạy preprocessing, từ thư mục gốc:
+
+```powershell
+python -m src.clustering.rfm
+```
+
+Module đọc `data/processed/cleaned_transactions.csv`, chỉ dùng dòng có CustomerID,
+và xuất `data/processed/customer_rfm.csv` gồm CustomerID, Recency, Frequency, Monetary.
+Recency tính theo ngày lịch với ngày tham chiếu mặc định là ngày cuối trong toàn bộ
+dữ liệu sạch + 1 ngày; Frequency đếm InvoiceNo khác nhau; Monetary cộng LineAmount,
+không phải giá trị ròng sau hoàn trả. Chưa biến đổi log, chuẩn hóa hoặc phân cụm.
+
+Tóm tắt kiểm tra và số dòng thiếu CustomerID lưu tại `.local-notes/rfm_summary.json`.
+CLI hỗ trợ `--input`, `--output`, `--summary` và `--reference-date YYYY-MM-DD`.
+Dữ liệu và tóm tắt cục bộ không commit. Chạy `python -m unittest discover -s tests -v`
+sau khi tạo RFM để kiểm tra cả preprocessing và RFM trên dataset thực tế.
+
+## Phân tích và chuẩn hóa RFM
+
+```powershell
+python -m src.clustering.features
+```
+
+Đọc `customer_rfm.csv`, giữ toàn bộ khách hàng và tạo hai phương án:
+`data/processed/rfm_standardized.csv` và `data/processed/rfm_log1p_standardized.csv`.
+CustomerID chỉ là khóa ghép, không đưa vào mô hình. Mỗi phương án fit StandardScaler
+riêng (độ lệch chuẩn tổng thể, ddof=0). Không thay đổi bảng RFM gốc.
+
+Notebook `notebooks/02_clustering.ipynb` trình bày thống kê, biểu đồ và nhận xét;
+chọn kernel `.venv` để chạy lại. Thống kê và tham số lưu tại
+`results/metrics/clustering_rfm_*` và `clustering_feature_config.json`.
+Hình PNG 300 dpi và SVG lưu tại `results/figures/clustering_*`.
+Module tự kiểm tra mean/std, biến đổi ngược, đọc lại CSV và hash đầu vào.
+Chưa chọn phương án cuối cùng trước khi so sánh kết quả phân cụm.
+
+## Thực nghiệm Clustering
+
+Sau khi tạo cả hai bảng đặc trưng:
+
+```powershell
+python -m src.clustering.experiments
+python -m unittest discover -s tests -v
+```
+
+Mặc định chạy 28 cấu hình: hai phương án đặc trưng, K-Means và Agglomerative
+(Ward/Euclidean), k=2..8. Có thể giới hạn bằng `--k 2 3 4`; tests kiểm tra lưới
+mặc định cần kết quả đủ 28 cấu hình. K-Means dùng n_init=20, seed=42, max_iter=300.
+Silhouette tính trên toàn bộ khách, không lấy mẫu. Thời gian fit và metrics tách riêng;
+đo một lần với một luồng tính toán, không xem là benchmark.
+
+Kết quả chung nằm trong `results/metrics/clustering_experiments.csv`,
+`clustering_cluster_profiles.csv`, `clustering_candidates.csv`,
+`clustering_seed_stability.csv` và `clustering_experiment_config.json`.
+Hình so sánh metrics, thời gian và hồ sơ ứng viên lưu PNG/SVG trong results/figures.
+Notebook `02_clustering.ipynb` đọc các kết quả này và chỉ hiển thị dữ liệu tổng hợp.
+
+`data/processed/clustering_assignments.csv` giữ nhãn từng khách cho từng cấu hình,
+không commit. Bốn ứng viên được lấy theo Silhouette cao nhất trong từng cặp
+phương án/thuật toán để xem xét, không tự chọn mô hình cuối cùng. Hai ứng viên
+K-Means được kiểm tra thêm seed 0, 21, 84, so với seed 42 bằng adjusted Rand index.
+Chưa xuất customer_segments.csv; cần xem kích thước, RFM gốc, metrics và hạn chế
+trước khi chọn kết quả bàn giao. Mã cụm không có thứ hạng và không tương ứng trực
+tiếp giữa các cấu hình. Đầu vào và tham số tiền xử lý được kiểm tra trước khi chạy.
+
+## Chọn mô hình và xuất phân khúc
+
+```powershell
+python -m src.clustering.selection
+python -m unittest discover -s tests -v
+```
+
+Lựa chọn được tài liệu hóa: log1p(RFM) → StandardScaler → K-Means k=2, seed=42.
+Module đối chiếu với Agglomerative log k=2, ghép nhãn theo độ trùng khách lớn nhất,
+refit hai ứng viên để kiểm chứng nhãn đã lưu và xuất
+`data/processed/customer_segments.csv` (CustomerID,cluster; không commit).
+Đây là lựa chọn cụ thể của dự án, không phải bộ chọn tự động cho mọi dataset.
+Đọc lý do, đánh đổi và quy trình bàn giao tại `reports/clustering_results.md`.
+Cấu hình cuối cùng ở `results/metrics/clustering_selection.json`;
+config thực nghiệm cũ giữ nguyên trạng thái chưa chọn tại thời điểm chạy lưới.
+Khi ghép dữ liệu, đọc CustomerID dạng string và dùng khóa, không dùng thứ tự dòng.

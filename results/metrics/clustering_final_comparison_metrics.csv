@@ -1,0 +1,3 @@
+config_id,variant,algorithm,k,customers,seed,silhouette,davies_bouldin,calinski_harabasz,fit_seconds,warnings,n_iter,hit_iteration_limit,inertia,metric_seconds,min_cluster_size,max_cluster_size
+log1p_standardized_kmeans_k2,log1p_standardized,kmeans,2,4334,42.0,0.4327689740960788,0.890383072253474,4373.792977206624,0.03439590008929372,,7.0,False,6469.8063604951585,0.44935859995894134,1662,2672
+log1p_standardized_agglomerative_k2,log1p_standardized,agglomerative,2,4334,,0.4342594072295006,0.8486563026951262,3847.444736884166,0.4493528997991234,,,False,,0.3012012999970466,1111,3223
