@@ -1,0 +1,4 @@
+variant,n_baskets,itemsets,rules,min_support,min_confidence,min_lift,rule_jaccard_vs_all_invoices
+all_invoices,19773,2007,882,0.01,0.5,1.0,1.0
+at_least_2_items,18273,2493,1234,0.01,0.5,1.0,0.7147487844408428
+known_customer_only,18402,1041,325,0.01,0.5,1.0,0.3470982142857143
