@@ -1,0 +1,80 @@
+{
+  "input_sha256": {
+    "results/metrics/clustering_feature_config.json": "850698bcdbf1ac8bdb6dcd78bfd694abe1f31ef2d9fadd67ecf735d2b673bb33",
+    "data/processed/customer_rfm.csv": "3f994964b0067115c8799fa56aa65a002802410793c29e471cf297da4eee2041",
+    "data/processed/rfm_standardized.csv": "9eac52b27c58d67e4818c3656cfba151485fe28e4ef717d14ab93855563a64f5",
+    "data/processed/rfm_log1p_standardized.csv": "799c3d0a4bafc4d4c84413dd8378457f2392ceb1c139c338bad3f6e1b0c9eb5e"
+  },
+  "customers": 4334,
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "k_values": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "variants": [
+    "standardized",
+    "log1p_standardized"
+  ],
+  "kmeans": {
+    "init": "k-means++",
+    "n_init": 20,
+    "random_state": 42,
+    "max_iter": 300,
+    "tol": 0.0001,
+    "algorithm": "lloyd"
+  },
+  "agglomerative": {
+    "linkage": "ward",
+    "metric": "euclidean"
+  },
+  "silhouette": "Euclidean, entire customer set, no sampling",
+  "fit_threads": 1,
+  "timing": "single-run perf_counter; model fit and metrics timed separately; excludes I/O and plots",
+  "candidate_policy": "highest silhouette per variant/algorithm; smaller k breaks ties; inspection shortlist only",
+  "seed_check": {
+    "seeds": [
+      0,
+      21,
+      84
+    ],
+    "reference_seed": 42,
+    "metric": "adjusted Rand index",
+    "scope": "shortlisted K-Means in each variant"
+  },
+  "versions": {
+    "python": "3.13.5",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "metrics": "results/metrics/clustering_experiments.csv",
+    "profiles": "results/metrics/clustering_cluster_profiles.csv",
+    "candidates": "results/metrics/clustering_candidates.csv",
+    "stability": "results/metrics/clustering_seed_stability.csv",
+    "assignments": "data/processed/clustering_assignments.csv"
+  },
+  "figures": [
+    "results/figures/clustering_experiment_metrics.png",
+    "results/figures/clustering_experiment_metrics.svg",
+    "results/figures/clustering_experiment_times.png",
+    "results/figures/clustering_experiment_times.svg",
+    "results/figures/clustering_candidate_profiles.png",
+    "results/figures/clustering_candidate_profiles.svg"
+  ],
+  "final_selection": null,
+  "limitations": [
+    "Internal metrics in different feature spaces do not establish business utility.",
+    "Cluster IDs are arbitrary and cannot be matched by number across configurations.",
+    "Seed stability does not measure stability over time or data resampling."
+  ]
+}

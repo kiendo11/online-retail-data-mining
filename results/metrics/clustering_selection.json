@@ -1,0 +1,74 @@
+{
+  "selected_config_id": "log1p_standardized_kmeans_k2",
+  "alternative_config_id": "log1p_standardized_agglomerative_k2",
+  "algorithm": "KMeans",
+  "variant": "log1p_standardized",
+  "k": 2,
+  "model_parameters": {
+    "n_clusters": 2,
+    "init": "k-means++",
+    "n_init": 20,
+    "random_state": 42,
+    "max_iter": 300,
+    "tol": 0.0001,
+    "algorithm": "lloyd"
+  },
+  "features": [
+    "Recency",
+    "Frequency",
+    "Monetary"
+  ],
+  "customers": 4334,
+  "label_mapping_agglomerative_to_kmeans": {
+    "0": 0,
+    "1": 1
+  },
+  "agreement_count": 3783,
+  "disagreement_count": 551,
+  "agreement_share": 0.8728657129672358,
+  "ari_between_algorithms": 0.5502401392797306,
+  "min_seed_ari_to_seed42": 0.9990743676901404,
+  "decision": "Project choice for broad customer segmentation; not a universal metric winner.",
+  "reasons": [
+    "Log variants reduce extreme-value dominance while retaining every customer.",
+    "Within log-RFM, k=2 has the best silhouette, Davies-Bouldin and Calinski-Harabasz among tested k for each algorithm.",
+    "K-Means has higher Calinski-Harabasz; Agglomerative has slightly higher silhouette and lower Davies-Bouldin.",
+    "K-Means original-unit RFM profiles separate recent/frequent/higher-value purchases from less recent/lower-frequency/lower-value purchases.",
+    "The tested K-Means partition is highly stable across the additional initialization seeds.",
+    "Both substantial K-Means groups are suitable for exploratory within-segment association analysis; no downstream rule utility has been measured."
+  ],
+  "limitations": [
+    "Only three RFM features, one observation window; monetary is not net of returns.",
+    "No known customer labels or business outcome validation; no causal claims.",
+    "Seed checks do not establish temporal or resampling stability.",
+    "Algorithm disagreement indicates a non-unique segment boundary.",
+    "Small clusters are not inherently invalid; more detailed k may suit other objectives."
+  ],
+  "input_sha256": {
+    "results/metrics/clustering_feature_config.json": "850698bcdbf1ac8bdb6dcd78bfd694abe1f31ef2d9fadd67ecf735d2b673bb33",
+    "data/processed/customer_rfm.csv": "3f994964b0067115c8799fa56aa65a002802410793c29e471cf297da4eee2041",
+    "data/processed/rfm_standardized.csv": "9eac52b27c58d67e4818c3656cfba151485fe28e4ef717d14ab93855563a64f5",
+    "data/processed/rfm_log1p_standardized.csv": "799c3d0a4bafc4d4c84413dd8378457f2392ceb1c139c338bad3f6e1b0c9eb5e",
+    "results/metrics/clustering_experiment_config.json": "e616a0df26d5b8a775ab2845ef05eae0d5a50e6d6d93b45dd2bae297ecf48f53",
+    "data/processed/clustering_assignments.csv": "dcccc656d221d3f75fe6a111e54e4129e61aaa01631559927cd437902a56cddc",
+    "results/metrics/clustering_experiments.csv": "85381762565e768c6a391297977e4894449849a4cdfddadbc3e6e6e57e3f1c11",
+    "results/metrics/clustering_seed_stability.csv": "d1783d67c85b7dfb45bf0079883374609e43c3abd1cb69387ea2a65d0832e222"
+  },
+  "output": "data/processed/customer_segments.csv",
+  "output_sha256": "7000cf3f42cb0a776cceb0f18fdca2409e05cd468eddea59db87e6b949c441e4",
+  "figures": [
+    "results/figures/clustering_final_profiles.png",
+    "results/figures/clustering_final_profiles.svg",
+    "results/figures/clustering_final_overlap.png",
+    "results/figures/clustering_final_overlap.svg",
+    "results/figures/clustering_final_overlap_profiles.png",
+    "results/figures/clustering_final_overlap_profiles.svg"
+  ],
+  "checks": "input hashes, full customer coverage, candidate refits, CSV roundtrip passed",
+  "versions": {
+    "python": "3.13.5",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
+  }
+}
