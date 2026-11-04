@@ -167,6 +167,7 @@ Mốc: chia cùng tập hóa đơn có ID thành hai nhóm khách **ngẫu nhiê
 - Một cấu hình tham chiếu (1%, 0,5, lift ≥ 1, vế phải một item); kết quả ở ngưỡng khác chưa được khảo sát theo cụm.
 - Bootstrap theo khách chỉ phản ánh nhiễu lấy mẫu, không phản ánh ổn định theo thời gian; chưa kiểm tra ổn định theo thời gian cho luật theo cụm.
 - Đánh giá khả năng gợi ý sản phẩm không thuộc phạm vi phần này (mục 8 AGENTS.md).
+- So sánh ở mức hóa đơn bị ngưỡng chi phối; phân tích không phụ thuộc ngưỡng trên giỏ theo khách, có kiểm soát khối lượng mua và cơ hội mua, ở `reports/cluster_contrast_results.md`.
 
 ## 9. Tái lập
 

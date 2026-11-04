@@ -194,6 +194,8 @@ python -m src.association.experiments            # lưới đầy đủ, khoản
 python -m src.association.robustness              # support theo khách + độ ổn định theo thời gian (khoảng 15 giây)
 python -m src.association.cluster_arm             # luật theo cụm (cần customer_segments.csv và customer_rfm.csv)
 python -m src.association.cluster_report          # biểu đồ và reports/cluster_association_results.md
+python -m src.association.cluster_contrast        # so sánh cụm không phụ thuộc ngưỡng, giỏ theo khách
+python -m src.association.cluster_contrast_report # biểu đồ và reports/cluster_contrast_results.md
 python -m unittest discover -s tests -v
 ```
 

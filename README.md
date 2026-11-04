@@ -180,3 +180,10 @@ Cần `data/processed/customer_segments.csv` và `customer_rfm.csv` (tạo bằn
 Nhãn được ghép với giao dịch theo `CustomerID`; hóa đơn không có `CustomerID` không có cụm.
 Tên cụm (`engaged`, `occasional`) đặt theo hồ sơ RFM chứ không theo số nhãn. Kết quả ở
 `reports/cluster_association_results.md` và `notebooks/03_cluster_association.ipynb`.
+
+Phân tích bổ sung không phụ thuộc ngưỡng, trên giỏ theo khách (có kiểm soát số mã và cơ hội mua):
+
+```powershell
+python -m src.association.cluster_contrast         # vài giây
+python -m src.association.cluster_contrast_report  # biểu đồ và reports/cluster_contrast_results.md
+```
