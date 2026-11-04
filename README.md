@@ -157,3 +157,26 @@ refit hai ứng viên để kiểm chứng nhãn đã lưu và xuất
 Cấu hình cuối cùng ở `results/metrics/clustering_selection.json`;
 config thực nghiệm cũ giữ nguyên trạng thái chưa chọn tại thời điểm chạy lưới.
 Khi ghép dữ liệu, đọc CustomerID dạng string và dùng khóa, không dùng thứ tự dòng.
+
+## Association Rule Mining
+
+```powershell
+python -m src.association.experiments      # lưới thuật toán/tham số (khoảng 10 phút)
+python -m src.association.robustness       # support theo khách, ổn định theo thời gian
+```
+
+Giỏ hàng là `InvoiceNo`, item là `StockCode`. Phương pháp, tham số và kết quả ở
+`reports/association_methodology.md` và `reports/association_results.md`;
+notebook `notebooks/02_association_rules.ipynb`.
+
+## Clustering + Association Rule Mining
+
+```powershell
+python -m src.association.cluster_arm      # luật theo cụm, so sánh, bootstrap, mốc ngẫu nhiên (vài giây)
+python -m src.association.cluster_report   # biểu đồ và báo cáo
+```
+
+Cần `data/processed/customer_segments.csv` và `customer_rfm.csv` (tạo bằng pipeline clustering).
+Nhãn được ghép với giao dịch theo `CustomerID`; hóa đơn không có `CustomerID` không có cụm.
+Tên cụm (`engaged`, `occasional`) đặt theo hồ sơ RFM chứ không theo số nhãn. Kết quả ở
+`reports/cluster_association_results.md` và `notebooks/03_cluster_association.ipynb`.
