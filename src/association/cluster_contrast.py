@@ -273,7 +273,8 @@ def compare_with_invoice_level(rules, old_path=OLD_COMPARISON):
     return pd.crosstab(merged.category, merged.classification).reindex(columns=list(CLASSES), fill_value=0)
 
 
-def run(input_path=CLEANED_PATH, segments_path=SEGMENTS_PATH, rfm_path=RFM_PATH, out=OUT):
+def run(input_path=CLEANED_PATH, segments_path=SEGMENTS_PATH, rfm_path=RFM_PATH, out=OUT, compare_old=True):
+    """compare_old=False skips the cross-tab with the invoice-level K-Means result (invalid for another partition)."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     t0 = perf_counter()
@@ -320,7 +321,7 @@ def run(input_path=CLEANED_PATH, segments_path=SEGMENTS_PATH, rfm_path=RFM_PATH,
     items_x.to_csv(out / 'itemset_contrast_exposure.csv', index=False)
     rules_x.to_csv(out / 'rule_contrast_exposure.csv', index=False)
     pd.DataFrame(sensitivity).to_csv(out / 'sensitivity.csv', index=False)
-    cross = compare_with_invoice_level(rules)
+    cross = compare_with_invoice_level(rules) if compare_old else None
     if cross is not None:
         cross.to_csv(out / 'old_vs_new_classification.csv')
 
