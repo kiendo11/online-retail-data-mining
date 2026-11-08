@@ -196,6 +196,8 @@ python -m src.association.cluster_arm             # luật theo cụm (cần cus
 python -m src.association.cluster_report          # biểu đồ và reports/cluster_association_results.md
 python -m src.association.cluster_contrast        # so sánh cụm không phụ thuộc ngưỡng, giỏ theo khách
 python -m src.association.cluster_contrast_report # biểu đồ và reports/cluster_contrast_results.md
+python -m src.association.cluster_robustness      # độ bền với cách chia khác (Agglomerative k=2)
+python -m src.association.cluster_diagnostics     # chẩn đoán tần suất mua (số hóa đơn)
 python -m unittest discover -s tests -v
 ```
 

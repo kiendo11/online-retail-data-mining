@@ -187,3 +187,13 @@ Phân tích bổ sung không phụ thuộc ngưỡng, trên giỏ theo khách (c
 python -m src.association.cluster_contrast         # vài giây
 python -m src.association.cluster_contrast_report  # biểu đồ và reports/cluster_contrast_results.md
 ```
+
+Kiểm tra độ bền với cách chia khác và chẩn đoán tần suất mua (chỉ để kiểm tra, cách chia chính vẫn là K-Means k=2):
+
+```powershell
+python -m src.association.cluster_robustness   # Agglomerative k=2 -> reports/cluster_robustness_results.md
+python -m src.association.cluster_diagnostics  # phân tầng thêm theo số hóa đơn -> reports/cluster_diagnostics_results.md
+```
+
+Kết quả: với cách chia Agglomerative k=2, kết luận của phân tích theo khách **không bền** nếu chỉ kiểm soát số mã sản phẩm;
+khi kiểm soát thêm số hóa đơn thì phần khác biệt biến mất ở cả hai cách chia (số hóa đơn gần với đặc trưng Frequency dùng để phân cụm).

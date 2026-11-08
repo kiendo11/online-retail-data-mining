@@ -1,0 +1,3 @@
+rules_testable,rules_higher,rule_higher_share,rule_no_clear_share,itemset_crude_or_median,itemset_or_mh_median,or_ratio,itemsets_engaged_higher,itemsets_engaged_higher_exposure,exposure_ratio,pass_a,pass_b,pass_c,robust,config_id,customers_engaged,customers_occasional,strata,balance_gap
+1341,7,0.005219985085756898,0.9947800149142431,8.976683762994758,1.659880659957071,0.18491023007847493,336,121,0.3601190476190476,True,True,True,True,log1p_standardized_kmeans_k2,1662,2672,20,0.016867467435416415
+1564,133,0.0850383631713555,0.9149616368286445,8.01429664459598,1.751777116003196,0.2185815167179287,709,655,0.923836389280677,False,True,False,False,log1p_standardized_agglomerative_k2,1111,3223,20,0.026373208239290156
