@@ -33,6 +33,10 @@ ONL_RETAIL_DM/
 │   └── processed/           # Dữ liệu sinh từ preprocessing (không commit)
 ├── notebooks/               # EDA và thực nghiệm
 ├── src/                     # Mã nguồn xử lý, mô hình, đánh giá
+│   ├── data/                # Data Processing
+│   ├── clustering/          # RFM, thực nghiệm, chọn mô hình
+│   └── association/         # ARM, luật theo cụm, đối chiếu, độ bền
+├── tests/                   # Unit tests (python -m unittest discover -s tests)
 ├── results/
 │   ├── figures/
 │   └── metrics/
@@ -197,3 +201,22 @@ python -m src.association.cluster_diagnostics  # phân tầng thêm theo số h�
 
 Kết quả: với cách chia Agglomerative k=2, kết luận của phân tích theo khách **không bền** nếu chỉ kiểm soát số mã sản phẩm;
 khi kiểm soát thêm số hóa đơn thì phần khác biệt biến mất ở cả hai cách chia (số hóa đơn gần với đặc trưng Frequency dùng để phân cụm).
+Vì vậy chưa có bằng chứng vững rằng hai cụm khác nhau về xu hướng mua kèm; kết luận chỉ chắc với cách chia chính và là mô tả tương quan, không phải nhân quả.
+
+### Đầu vào và đầu ra của phần tích hợp
+
+| Bước | Đầu vào | Đầu ra |
+|---|---|---|
+| `cluster_arm` | `data/processed/cleaned_transactions.csv`, `customer_segments.csv`, `customer_rfm.csv` | `results/metrics/cluster_association/` (luật theo cụm, `rule_comparison.csv`, `overlap.csv`, `random_baseline.csv`) |
+| `cluster_report` | kết quả `cluster_arm` | `results/figures/cluster_association/`, `reports/cluster_association_results.md` |
+| `cluster_contrast` | như `cluster_arm`; đọc thêm `rule_comparison.csv` | `results/metrics/cluster_contrast/` (`itemset_contrast.csv`, `rule_contrast.csv`, độ nhạy) |
+| `cluster_contrast_report` | kết quả `cluster_contrast` | `results/figures/cluster_contrast/`, `reports/cluster_contrast_results.md` |
+| `cluster_robustness` | `clustering_assignments.csv` (mọi cấu hình của Clustering) | `results/metrics/cluster_robustness/`, `reports/cluster_robustness_results.md` |
+| `cluster_diagnostics` | kết quả `cluster_robustness` | `results/metrics/cluster_diagnostics/`, `reports/cluster_diagnostics_results.md` |
+
+Thứ tự chạy: pipeline Clustering đến `src.clustering.selection`, rồi `cluster_arm`, `cluster_report`, `cluster_contrast`, `cluster_contrast_report`, `cluster_robustness`, `cluster_diagnostics`.
+Cụm được đặt tên theo hồ sơ RFM; nếu hồ sơ mơ hồ, mã dừng với lỗi thay vì đoán. Đây là các điểm Evaluation (Quân Văn) nên đọc trước:
+giỏ theo hóa đơn (`cluster_arm`) và giỏ theo khách (`cluster_contrast`) là hai đơn vị khác nhau nên không so trực tiếp từng con số.
+
+Lưu ý: hai bước trong `cluster_contrast` (chọn số tầng theo độ cân bằng, hiệu chỉnh cơ hội mua) được thêm **sau khi xem kết quả đầu tiên**,
+còn tiêu chí ở `cluster_robustness` được đặt trước khi chạy cách chia thay thế; chi tiết ở các báo cáo tương ứng.
