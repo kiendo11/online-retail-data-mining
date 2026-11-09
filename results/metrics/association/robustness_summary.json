@@ -1,0 +1,46 @@
+{
+  "reference": {
+    "min_support": 0.01,
+    "min_confidence": 0.5,
+    "min_lift": 1.0
+  },
+  "customer_support": {
+    "rules": 882,
+    "known_customers": 4334,
+    "median_invoices_per_customer": 1.7450980392156863,
+    "max_invoices_per_customer": 2.203045685279188,
+    "spearman_invoices_vs_customers": 0.9384847237073519,
+    "rules_with_fewer_than_50_customers": 86,
+    "median_unknown_id_invoice_share": 0.2766601064217509,
+    "rules_mostly_unknown_id_invoices": 229,
+    "overall_unknown_id_invoice_share": 0.06933697466241845,
+    "min_customers": 22,
+    "median_customers": 103.0
+  },
+  "temporal": {
+    "cutoff_last_early_invoice": "2011-07-07 12:51:00",
+    "n_early": 9886,
+    "n_late": 9887,
+    "min_count_early": 99,
+    "min_count_late": 99,
+    "itemsets_early": 1993,
+    "itemsets_late": 3582,
+    "itemset_jaccard": 0.27486851131946033,
+    "rules_early": 927,
+    "rules_late": 2552,
+    "rule_jaccard": 0.14553836022390518,
+    "share_early_rules_also_late_rules": 0.47680690399137,
+    "early_rules_with_test_lift_gt_1": 1.0,
+    "early_rules_with_test_confidence_ge_threshold": 0.9007551240560949,
+    "early_rules_with_no_test_support": 0,
+    "lift_spearman_early_vs_late": 0.9499440677452712,
+    "median_train_lift": 13.209639704127893,
+    "median_test_lift": 14.764778728828993,
+    "median_train_confidence": 0.6790123456790123,
+    "median_test_confidence": 0.6907216494845361,
+    "mean_basket_size_early": 24.58061905725268,
+    "mean_basket_size_late": 27.74542328309902,
+    "unknown_id_share_early": 0.08830669633825612,
+    "unknown_id_share_late": 0.05036917163952665
+  }
+}
