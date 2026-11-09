@@ -1,0 +1,51 @@
+{
+  "unit": "one basket per known customer (all StockCodes ever bought)",
+  "customers": {
+    "engaged": 1662,
+    "occasional": 2672
+  },
+  "parameters": {
+    "support": 0.03,
+    "max_len": 3,
+    "strata": 20,
+    "strata_rule": "smallest of [5, 10, 20, 40, 80] with balance gap <= 0.05",
+    "balance_gap": 0.016867467435416415,
+    "alpha": 0.05,
+    "min_effect_or": 1.5,
+    "min_group": 30,
+    "min_confidence": 0.5,
+    "min_lift": 1.0
+  },
+  "itemset_classes": {
+    "engaged_higher": 336,
+    "occasional_higher": 4,
+    "no_clear_difference": 914,
+    "insufficient": 0
+  },
+  "rule_classes": {
+    "engaged_higher": 7,
+    "occasional_higher": 0,
+    "no_clear_difference": 1334,
+    "insufficient": 231
+  },
+  "itemset_classes_exposure_adjusted": {
+    "engaged_higher": 121,
+    "occasional_higher": 2,
+    "no_clear_difference": 1131,
+    "insufficient": 0
+  },
+  "rule_classes_exposure_adjusted": {
+    "engaged_higher": 6,
+    "occasional_higher": 0,
+    "no_clear_difference": 1330,
+    "insufficient": 236
+  },
+  "rules_tested": 1572,
+  "itemsets_tested": 1254,
+  "versions": {
+    "python": "3.13.7",
+    "pandas": "2.3.3",
+    "numpy": "2.5.4"
+  },
+  "seconds": 6.6059659998863935
+}

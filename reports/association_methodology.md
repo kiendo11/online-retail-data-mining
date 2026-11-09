@@ -174,6 +174,7 @@ Mình đã đối chiếu các chỉ số trên nửa sau của 8 luật ngẫu 
 - Hóa đơn không có `CustomerID` không gán được cụm. Vì kết quả toàn cục nhạy với nhóm này (mục 7.5), khi so sánh luật theo cụm với luật toàn cục phải dùng baseline "toàn cục chỉ gồm hóa đơn có `CustomerID`" bên cạnh baseline toàn bộ hóa đơn.
 - Theo mục 7.6, một phần đáng kể hóa đơn hỗ trợ các luật toàn cục không có `CustomerID`; luật theo cụm (chỉ gồm khách đã biết) sẽ khác luật toàn cục một phần vì lý do này chứ không chỉ vì hành vi của cụm. Cột `unknown_id_invoice_share` cho biết luật nào chịu ảnh hưởng nhiều nhất.
 - Khi so support giữa các cụm phải dùng mẫu số của từng cụm (cột `n_baskets`) và một ngưỡng sàn theo số giỏ tuyệt đối; không kết luận từ luật lift cao nhưng ít giỏ.
+- Phần kết hợp đã được thực hiện: xem `reports/cluster_association_results.md` (mã `src/association/segments.py`, `cluster_arm.py`, `cluster_report.py`; notebook `notebooks/03_cluster_association.ipynb`).
 
 ## 9. Giới hạn
 
@@ -191,6 +192,12 @@ Mình đã đối chiếu các chỉ số trên nửa sau của 8 luật ngẫu 
 python -m src.data.preprocessing
 python -m src.association.experiments            # lưới đầy đủ, khoảng 10 phút trên máy phát triển
 python -m src.association.robustness              # support theo khách + độ ổn định theo thời gian (khoảng 15 giây)
+python -m src.association.cluster_arm             # luật theo cụm (cần customer_segments.csv và customer_rfm.csv)
+python -m src.association.cluster_report          # biểu đồ và reports/cluster_association_results.md
+python -m src.association.cluster_contrast        # so sánh cụm không phụ thuộc ngưỡng, giỏ theo khách
+python -m src.association.cluster_contrast_report # biểu đồ và reports/cluster_contrast_results.md
+python -m src.association.cluster_robustness      # độ bền với cách chia khác (Agglomerative k=2)
+python -m src.association.cluster_diagnostics     # chẩn đoán tần suất mua (số hóa đơn)
 python -m unittest discover -s tests -v
 ```
 

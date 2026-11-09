@@ -1,0 +1,3 @@
+config_id,customers,ari,agreement,moved_engaged_to_occasional,moved_occasional_to_engaged
+log1p_standardized_kmeans_k2,4334,1.0,1.0,0,0
+log1p_standardized_agglomerative_k2,4334,0.5502401392797306,0.8728657129672358,551,0
