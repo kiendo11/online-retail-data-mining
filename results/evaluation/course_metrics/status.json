@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "customers": 4334,
+  "selected_sse_recomputed": 6469.806360495152,
+  "selected_sse_exported": 6469.806360495159,
+  "selected_sse_matches": true,
+  "refitted_partition_matches": true,
+  "partition_mean_sse": 6469.791338648717,
+  "dunn_definition": "minimum distance between clusters / maximum diameter within a cluster, Euclidean",
+  "dunn": [
+    {
+      "algorithm": "kmeans",
+      "dunn": 0.002843837500423786
+    },
+    {
+      "algorithm": "agglomerative",
+      "dunn": 0.010620167344236814
+    }
+  ],
+  "reference_rules": 882,
+  "null_share_median": 0.935998583927578,
+  "rules_above_90pct_null": 773,
+  "kulczynski_median": 0.44360000955583856,
+  "imbalance_ratio_median": 0.5289088215931534,
+  "sources": {
+    "SSE": "Chap8 slides 19 and 90",
+    "Dunn": "Chap8 slide 102",
+    "Silhouette": "Chap8 slide 103",
+    "null_invariance": "Chap4 slides 41-47",
+    "IR": "Chap4 slide 45"
+  },
+  "limitations": [
+    "SSE is not compared numerically across feature spaces.",
+    "The source grid starts at k=2; an elbow is not assumed to prove k=2.",
+    "Dunn uses extreme distances and can be small with boundary overlap or outliers.",
+    "These additional measures do not change the selected model or mined rules."
+  ]
+}

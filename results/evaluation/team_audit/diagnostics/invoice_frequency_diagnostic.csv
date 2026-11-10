@@ -1,0 +1,17 @@
+config_id,strata,strata_used,invoice_gap,exposure_adjusted,itemsets_tested,itemsets_engaged_higher,itemsets_occasional_higher,rules_tested,rules_testable,rules_engaged_higher,rules_occasional_higher,rules_insufficient,itemset_or_median,itemset_crude_or_median
+log1p_standardized_kmeans_k2,breadth only (primary analysis),20,1.2076964162447914,False,1254,336,4,1572,1341,7,0,231,1.659880659957071,8.976683762994758
+log1p_standardized_kmeans_k2,breadth only (primary analysis),20,1.2076964162447914,True,1254,121,2,1572,1336,6,0,236,1.5344751653164046,7.862769153696621
+log1p_standardized_kmeans_k2,breadth 10 x invoices 5,40,0.19445586431107836,False,1254,0,0,1572,1341,0,0,231,1.0542174543082965,8.976683762994758
+log1p_standardized_kmeans_k2,breadth 10 x invoices 5,40,0.19445586431107836,True,1254,0,0,1572,1336,0,0,236,1.0023628070472466,7.862769153696621
+log1p_standardized_kmeans_k2,breadth 20 x invoices 5,80,0.16277053866342,False,1254,0,0,1572,1341,0,0,231,1.0213385901152885,8.976683762994758
+log1p_standardized_kmeans_k2,breadth 20 x invoices 5,80,0.16277053866342,True,1254,0,0,1572,1336,0,0,236,0.9707557505568485,7.862769153696621
+log1p_standardized_kmeans_k2,breadth 10 x invoices 10,60,0.036838882433804766,False,1254,0,0,1572,1341,0,0,231,0.9919110525440085,8.976683762994758
+log1p_standardized_kmeans_k2,breadth 10 x invoices 10,60,0.036838882433804766,True,1254,0,0,1572,1336,0,0,236,0.9374351403494674,7.862769153696621
+log1p_standardized_agglomerative_k2,breadth only (primary analysis),20,1.3107582240590376,False,1254,709,2,1572,1564,132,1,8,1.751777116003196,8.01429664459598
+log1p_standardized_agglomerative_k2,breadth only (primary analysis),20,1.3107582240590376,True,1254,655,2,1572,1564,121,1,8,1.6790190602751713,7.22121965850462
+log1p_standardized_agglomerative_k2,breadth 10 x invoices 5,40,0.25802435333828233,False,1254,19,0,1572,1564,0,0,8,1.4477707844069658,8.01429664459598
+log1p_standardized_agglomerative_k2,breadth 10 x invoices 5,40,0.25802435333828233,True,1254,9,0,1572,1564,0,0,8,1.409923119432403,7.22121965850462
+log1p_standardized_agglomerative_k2,breadth 20 x invoices 5,80,0.2792963271510807,False,1254,12,0,1572,1564,0,0,8,1.365107225002409,8.01429664459598
+log1p_standardized_agglomerative_k2,breadth 20 x invoices 5,80,0.2792963271510807,True,1254,0,0,1572,1564,0,0,8,1.340805686892476,7.22121965850462
+log1p_standardized_agglomerative_k2,breadth 10 x invoices 10,60,0.10760525832675279,False,1254,9,0,1572,1564,0,0,8,1.3216959369021095,8.01429664459598
+log1p_standardized_agglomerative_k2,breadth 10 x invoices 10,60,0.10760525832675279,True,1254,5,1,1572,1564,0,0,8,1.2853128250031256,7.22121965850462

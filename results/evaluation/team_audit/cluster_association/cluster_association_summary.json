@@ -1,0 +1,41 @@
+{
+  "parameters": {
+    "min_support": 0.01,
+    "min_confidence": 0.5,
+    "min_lift": 1.0,
+    "max_consequent_len": 1,
+    "algorithm": "Apriori (bitmap)",
+    "absolute_min_count": 185,
+    "bootstrap_reps": 200,
+    "random_seeds": 5,
+    "bootstrap_seed": 0
+  },
+  "segment_names": {
+    "1": "engaged",
+    "0": "occasional"
+  },
+  "groups": {
+    "all": 19773,
+    "known_id": 18402,
+    "engaged": 13964,
+    "occasional": 4438
+  },
+  "rule_categories": {
+    "engaged_only": 489,
+    "both": 78,
+    "occasional_only": 16
+  },
+  "rule_union": 583,
+  "rule_jaccard_clusters": 0.13379073756432247,
+  "random_rule_jaccard_mean": 0.34525969789206934,
+  "random_rule_jaccard_min": 0.25033288948069243,
+  "random_rule_jaccard_max": 0.4768611670020121,
+  "shared_rules_delta_confidence_ci_excludes_0": 5,
+  "shared_rules": 78,
+  "versions": {
+    "python": "3.11.9",
+    "pandas": "2.3.3",
+    "numpy": "2.4.1"
+  },
+  "seconds": 6.888035399999353
+}

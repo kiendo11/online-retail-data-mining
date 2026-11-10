@@ -1,0 +1,72 @@
+check,passed,rows,method
+raw_hash,True,0,SHA-256
+basket_population,True,19773,"groupby InvoiceNo, distinct StockCode"
+invoice_single_owner,True,0,
+reference_itemset_export,True,2007,"all exported itemsets, independent set intersections"
+itemset_export_all,True,2007,"all exported itemsets, independent set intersections"
+itemset_export_occasional,True,723,"all exported itemsets, independent set intersections"
+itemset_export_engaged,True,1278,"all exported itemsets, independent set intersections"
+itemset_export_known_id,True,1041,"all exported itemsets, independent set intersections"
+global_rules_recount,True,882,independent invoice-set intersections
+relative_all_recount,True,882,independent invoice-set intersections
+relative_engaged_recount,True,567,independent invoice-set intersections
+relative_known_id_recount,True,325,independent invoice-set intersections
+relative_occasional_recount,True,94,independent invoice-set intersections
+absolute_all_recount,True,1188,independent invoice-set intersections
+absolute_engaged_recount,True,220,independent invoice-set intersections
+absolute_known_id_recount,True,325,independent invoice-set intersections
+Apriori (bitmap)_support_0.003_count,True,174563,"full rerun, no max_len"
+FP-Growth_support_0.003_count,True,174563,"full rerun, no max_len"
+algorithms_exact_0.003,True,174563,all itemsets and integer counts
+independent_itemset_recount_0.003,True,174563,"Python set intersections, all discovered itemsets"
+Apriori (bitmap)_support_0.005_count,True,17080,"full rerun, no max_len"
+FP-Growth_support_0.005_count,True,17080,"full rerun, no max_len"
+algorithms_exact_0.005,True,17080,all itemsets and integer counts
+independent_itemset_recount_0.005,True,17080,"Python set intersections, all discovered itemsets"
+Apriori (bitmap)_support_0.0075_count,True,4506,"full rerun, no max_len"
+FP-Growth_support_0.0075_count,True,4506,"full rerun, no max_len"
+algorithms_exact_0.0075,True,4506,all itemsets and integer counts
+independent_itemset_recount_0.0075,True,4506,"Python set intersections, all discovered itemsets"
+Apriori (bitmap)_support_0.01_count,True,2007,"full rerun, no max_len"
+FP-Growth_support_0.01_count,True,2007,"full rerun, no max_len"
+algorithms_exact_0.01,True,2007,all itemsets and integer counts
+independent_itemset_recount_0.01,True,2007,"Python set intersections, all discovered itemsets"
+Apriori (bitmap)_support_0.015_count,True,757,"full rerun, no max_len"
+FP-Growth_support_0.015_count,True,757,"full rerun, no max_len"
+algorithms_exact_0.015,True,757,all itemsets and integer counts
+independent_itemset_recount_0.015,True,757,"Python set intersections, all discovered itemsets"
+Apriori (bitmap)_support_0.02_count,True,389,"full rerun, no max_len"
+FP-Growth_support_0.02_count,True,389,"full rerun, no max_len"
+algorithms_exact_0.02,True,389,all itemsets and integer counts
+independent_itemset_recount_0.02,True,389,"Python set intersections, all discovered itemsets"
+Apriori (bitmap)_support_0.03_count,True,142,"full rerun, no max_len"
+FP-Growth_support_0.03_count,True,142,"full rerun, no max_len"
+algorithms_exact_0.03,True,142,all itemsets and integer counts
+independent_itemset_recount_0.03,True,142,"Python set intersections, all discovered itemsets"
+classic_reference_exact,True,2007,full classic Apriori at support 1%
+rule_threshold_grid,True,35,
+reference_rule_keys_and_metrics,True,882,
+customer_support_reproduction,True,882,
+temporal_holdout_reproduction,True,927,
+temporal_train_independent_recount,True,927,independent invoice-set intersections
+temporal_test_independent_recount,True,927,independent invoice-set intersections
+integrated_rules_relative.csv,True,1868,team pipeline rerun with original parameters
+integrated_rules_absolute.csv,True,1733,team pipeline rerun with original parameters
+integrated_group_summary.csv,True,4,team pipeline rerun with original parameters
+integrated_rule_comparison.csv,True,583,team pipeline rerun with original parameters
+integrated_overlap.csv,True,24,team pipeline rerun with original parameters
+integrated_random_baseline.csv,True,5,team pipeline rerun with original parameters
+log1p_standardized_kmeans_k2_itemset_contrast.csv,True,1254,
+log1p_standardized_kmeans_k2_rule_contrast.csv,True,1572,
+log1p_standardized_kmeans_k2_itemset_contrast_exposure.csv,True,1254,
+log1p_standardized_kmeans_k2_rule_contrast_exposure.csv,True,1572,
+log1p_standardized_kmeans_k2_sensitivity.csv,True,6,
+log1p_standardized_agglomerative_k2_itemset_contrast.csv,True,1254,
+log1p_standardized_agglomerative_k2_rule_contrast.csv,True,1572,
+log1p_standardized_agglomerative_k2_itemset_contrast_exposure.csv,True,1254,
+log1p_standardized_agglomerative_k2_rule_contrast_exposure.csv,True,1572,
+log1p_standardized_agglomerative_k2_sensitivity.csv,True,6,
+log1p_standardized_kmeans_k2_source_segment_match,True,4334,SHA-256 of sorted labels with normalized newlines
+log1p_standardized_agglomerative_k2_source_segment_match,True,4334,SHA-256 of sorted labels with normalized newlines
+frequency_diagnostics,True,16,
+source_metrics_unchanged,True,77,SHA-256 before/after
