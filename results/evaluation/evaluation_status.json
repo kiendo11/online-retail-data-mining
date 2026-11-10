@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "raw_sha256": "5c1b5517919301b1da060b3dc486614f487da43515a9b2a52709e2b04d5da575",
+  "clean_rows": 522571,
+  "customers": 4334,
+  "configurations": 28,
+  "configurations_passed": 28,
+  "selected_config": "log1p_standardized_kmeans_k2",
+  "ari_between_algorithms": 0.5502401392797306,
+  "agreement_count": 3783,
+  "overlap_matches": true,
+  "negative_silhouette_count": 35,
+  "seed_ari_min": 0.9990743676901404,
+  "versions": {
+    "python": "3.11.9",
+    "pandas": "2.3.3",
+    "numpy": "2.4.1",
+    "sklearn": "1.8.0"
+  },
+  "source_versions": {
+    "python": "3.13.5",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
+  },
+  "input_sha256": {
+    "clustering_candidates.csv": "4a3ecdf21e5f761133618f3adc48357633cfb0f0027e15dd929b9e68e9a3c5fe",
+    "clustering_cluster_profiles.csv": "d587e78550b17e51aa25989b969f64d55eed92153300ac31d9a3dfaf4d5ff416",
+    "clustering_experiments.csv": "85381762565e768c6a391297977e4894449849a4cdfddadbc3e6e6e57e3f1c11",
+    "clustering_final_comparison_metrics.csv": "0ad133d94953d15fe3a62f891d4af0b36e7daa1d7c921818c06dabcf704053d9",
+    "clustering_final_comparison_profiles.csv": "ea46cc494ab4f51728ae51831552ff2d94dc5a3d739937ebf088a373d65d551d",
+    "clustering_final_crosstab.csv": "856bf8c004d864f07f4f5a81f7e4d89ff799e90172cfa9646bdc75b802d5a0f7",
+    "clustering_final_overlap_groups.csv": "a99a9ea15fddda82b24afc4d25017c64ee757a6142bc583bd2d20de19a723b3c",
+    "clustering_rfm_log1p_summary.csv": "9dfe65e8104faef14bee1816fcb8b717c28da805073886b4e555f4e281190ef9",
+    "clustering_rfm_original_summary.csv": "f97c3ccfd1439b2b6dff49decbb89b0e03c2958b2fe224febdcbf5de4d517ed2",
+    "clustering_seed_stability.csv": "d1783d67c85b7dfb45bf0079883374609e43c3abd1cb69387ea2a65d0832e222"
+  },
+  "scope": "Full-data descriptive evaluation; no temporal, bootstrap, predictive or business validation.",
+  "association_status": "see overall_status.json and team_audit/status.json",
+  "integrated_status": "see overall_status.json and team_audit/status.json"
+}

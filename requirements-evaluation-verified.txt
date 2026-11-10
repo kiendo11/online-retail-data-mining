@@ -1,0 +1,11 @@
+# Versions actually used for this evaluation; separate from the team lockfile.
+numpy==2.4.1
+pandas==2.3.3
+scipy==1.17.0
+scikit-learn==1.8.0
+threadpoolctl==3.6.0
+matplotlib==3.10.8
+seaborn==0.13.2
+nbformat==5.10.4
+nbclient==0.10.4
+ipykernel==7.1.0

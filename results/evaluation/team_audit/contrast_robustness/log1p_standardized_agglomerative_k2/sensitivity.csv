@@ -1,0 +1,7 @@
+support,strata_requested,strata_used,exposure_adjusted,customer_min_count,pooled_itemsets,itemsets_tested,rules_tested,rules_crude_or_ge_threshold,itemsets_crude_or_ge_threshold,itemsets_engaged_higher,itemsets_occasional_higher,itemsets_no_clear_difference,itemsets_insufficient,rules_engaged_higher,rules_occasional_higher,rules_no_clear_difference,rules_insufficient
+0.03,20,20,False,131,1915,1254,1572,1411,1254,709,2,543,0,132,1,1431,8
+0.03,20,20,True,131,1915,1254,1572,1407,1254,655,2,597,0,121,1,1442,8
+0.02,20,20,False,87,8231,7187,8332,7230,7187,3363,20,3804,0,296,4,6336,1696
+0.05,20,20,False,217,369,105,139,127,105,64,0,41,0,21,0,118,0
+0.03,10,10,False,131,1915,1254,1572,1411,1254,844,1,409,0,216,0,1348,8
+0.03,40,40,False,131,1915,1254,1572,1411,1254,661,2,591,0,104,1,1459,8

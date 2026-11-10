@@ -1,0 +1,3 @@
+cluster,customers,silhouette_mean,silhouette_median,negative_silhouette_count,negative_silhouette_share
+0,2672,0.4776449835609675,0.5379811773225813,0,0.0
+1,1662,0.3606217434762334,0.4152790122313244,35,0.0210589651022864

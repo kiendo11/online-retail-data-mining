@@ -1,0 +1,7 @@
+step,before,removed,after
+exact_duplicate,541909,5268,536641
+invalid_required_fields,536641,0,536641
+cancellation_invoice,536641,9251,527390
+nonpositive_quantity,527390,1336,526054
+nonpositive_price,526054,1176,524878
+non_product_code,524878,2307,522571

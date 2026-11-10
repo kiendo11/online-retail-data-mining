@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "started_at": "2026-11-10T07:47:47.305930+00:00",
+  "completed_steps": [
+    "clustering",
+    "team_audit",
+    "course_metrics"
+  ],
+  "evaluation_tests": {
+    "tests": 24,
+    "passed": true,
+    "failures": 0,
+    "errors": 0
+  },
+  "clustering": "passed",
+  "association_and_integrated": "passed",
+  "course_metrics": {
+    "status": "passed",
+    "selected_sse_matches": true,
+    "reference_rules": 882
+  },
+  "provenance_warnings": [],
+  "completed_at": "2026-11-10T07:50:46.378237+00:00"
+}
