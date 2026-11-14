@@ -1,5 +1,7 @@
 # Python environments and caches
 .venv/
+.venv*/
+.venv-evaluation/
 venv/
 __pycache__/
 *.py[cod]
@@ -16,6 +18,14 @@ htmlcov/
 !.env.example
 .vscode/settings.json
 .local-notes/
+.review/
+/Danh sách BTL.pdf
+
+# Final report: publish only the compiled PDF
+/reports/final_report/*
+!/reports/final_report/main.pdf
+/reports/online_retail_report_latex.zip
+/results/**/segments.csv
 
 # Local datasets (keep directory placeholders)
 /data/raw/*

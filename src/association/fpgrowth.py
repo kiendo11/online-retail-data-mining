@@ -2,7 +2,7 @@ from itertools import combinations
 
 
 class Node:
-    __slots__ = ('item', 'count', 'parent', 'children', 'link')
+    __slots__ = ("item", "count", "parent", "children", "link")
 
     def __init__(self, item, parent):
         self.item, self.count, self.parent, self.children, self.link = item, 0, parent, {}, None
