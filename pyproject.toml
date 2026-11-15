@@ -1,0 +1,7 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".local-notes", ".review", "reports/final_report", "notebooks"]
+
+[tool.ruff.lint]
+select = ["F821", "F822", "F823"]

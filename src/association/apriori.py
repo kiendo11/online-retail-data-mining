@@ -21,7 +21,9 @@ def apriori(db, min_support, max_len=None):
         for members in groups.values():
             for a, b in combinations(members, 2):
                 cand = a + (b[-1],)
-                if size > 1 and any(sub not in level for sub in combinations(cand, size) if sub != a and sub != b):
+                if size > 1 and any(
+                    sub not in level for sub in combinations(cand, size) if sub != a and sub != b
+                ):
                     continue
                 bm = level[a] & level[b]
                 count = bm.bit_count()
@@ -45,7 +47,9 @@ def _candidates(frequent, size):
     for members in groups.values():
         for a, b in combinations(members, 2):
             cand = a + (b[-1],)
-            if size == 1 or all(sub in known for sub in combinations(cand, size) if sub != a and sub != b):
+            if size == 1 or all(
+                sub in known for sub in combinations(cand, size) if sub != a and sub != b
+            ):
                 out.append(cand)
     return out
 
@@ -70,7 +74,7 @@ def apriori_classic(db, min_support, max_len=None, max_seconds=None):
         useful = {i for c in cands for i in c}
         for t, basket in enumerate(db.baskets):
             if max_seconds is not None and t % 256 == 0 and perf_counter() - start > max_seconds:
-                raise TimeBudgetExceeded(f'size {size} after {perf_counter() - start:.0f}s')
+                raise TimeBudgetExceeded(f"size {size} after {perf_counter() - start:.0f}s")
             items = sorted(basket & useful)
             if len(items) < size:
                 continue

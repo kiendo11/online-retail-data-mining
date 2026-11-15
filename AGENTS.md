@@ -490,6 +490,14 @@ Codex cần báo cáo:
 
 Không được tuyên bố code chạy thành công nếu chưa thực sự kiểm thử.
 
+### 10.3.1. Kiểm tra khả năng chạy từ bản clone sạch
+
+- Trước khi bàn giao, kiểm tra pipeline trong bản clone hoặc checkout sạch và môi trường Python mới, chỉ dùng các tệp đã được Git theo dõi và dữ liệu gốc tải riêng.
+- Không dựa vào dữ liệu trung gian, môi trường ảo hoặc script cục bộ chưa có trên Git để kết luận người khác có thể chạy dự án.
+- README phải ghi rõ phiên bản Python, tệp requirements dùng để cài đặt, cách tải và đặt dữ liệu, thứ tự chạy các module, đầu ra cần có và cách chạy kiểm thử.
+- Phân biệt kiểm thử độc lập với kiểm thử cần dữ liệu hoặc kết quả trung gian. Nêu rõ bước chưa chạy và các kiểm thử bị bỏ qua.
+- Chỉ xác nhận khả năng tái lập trong phạm vi đã thực sự kiểm tra; không xem kết quả có sẵn trên Git là bằng chứng pipeline đã chạy thành công trên môi trường mới.
+
 ### 10.4. Git Workflow
 
 - Mỗi thành viên sử dụng branch riêng khi phát triển.
@@ -513,6 +521,14 @@ Báo cáo tuân theo cấu trúc năm chương:
 
 Nội dung báo cáo phải dựa trên mã nguồn, dữ liệu và kết quả thực nghiệm thực tế.
 
+### 11.1. Tệp báo cáo trên Git
+
+- Với báo cáo LaTeX cuối kỳ, chỉ commit bản PDF tại `reports/final_report/main.pdf`.
+- Giữ các tệp `.tex`, công cụ dựng báo cáo, tài nguyên LaTeX và gói ZIP chứa bản LaTeX ở máy cá nhân; không đưa lên Git khi chưa có yêu cầu mới.
+- Không commit các tệp biên dịch trung gian như `.aux`, `.toc`, `.lof`, `.lot`, `.out`, `.xdv` và `.log`.
+- Quy định này áp dụng cho bộ báo cáo LaTeX cuối kỳ; các tài liệu Markdown hướng dẫn và báo cáo kết quả của dự án vẫn được quản lý bằng Git.
+- Khi cập nhật PDF, biên dịch và kiểm tra nội dung, bố cục, liên kết mục lục trước khi commit.
+
 Nguồn dataset sử dụng trong tài liệu dự án:
 
 https://www.kaggle.com/datasets/tunguz/online-retail
@@ -528,3 +544,31 @@ https://www.kaggle.com/datasets/tunguz/online-retail
 - Mọi thuật toán cần được đánh giá phù hợp.
 - Code phải có khả năng tích hợp giữa các thành viên.
 - Không thực hiện công việc ngoài phạm vi được yêu cầu.
+
+---
+
+## 13. Dashboard trình bày kết quả
+
+### 13.1. Phạm vi
+
+- Dashboard phục vụ trình bày dữ liệu, phân khúc khách hàng theo RFM, luật mua chung sản phẩm và so sánh luật giữa các phân khúc với luật toàn cục.
+- Có thể sử dụng Streamlit hoặc công cụ phù hợp khác; việc bổ sung quy định này không đồng nghĩa dashboard đã được triển khai hoặc thư viện đã được cài đặt.
+- Không tự bổ sung bài toán, thuật toán hoặc dataset ngoài phạm vi dự án.
+
+### 13.2. Dữ liệu và cách triển khai
+
+- Ưu tiên đọc kết quả đã lưu của pipeline để giao diện phản hồi nhanh. Chỉ chạy lại thuật toán khi người dùng chủ động yêu cầu.
+- Nêu rõ bộ lọc đang lọc danh sách luật đã có hay thực sự khai phá lại với tham số mới. Không cho phép diễn giải kết quả lọc như kết quả khai phá đầy đủ ở ngưỡng chưa chạy.
+- Dùng lại logic trong `src/`; không viết lại thuật toán phân cụm hoặc khai phá luật trong mã giao diện.
+- Đọc cấu hình và kết quả thực tế để xác định mô hình, tham số và ý nghĩa phân khúc; không mặc định mã cụm 0/1 có cùng ý nghĩa giữa các thuật toán.
+- Khi thiếu tệp đầu vào, hiển thị tên tệp và hướng dẫn chạy module tạo tệp đó; không tự thay bằng dữ liệu giả.
+- Không đưa dữ liệu giao dịch hoặc định danh khách hàng lên Git để phục vụ dashboard. Ghi rõ cách tạo dữ liệu cục bộ từ pipeline.
+- Khai báo các thư viện giao diện bổ sung trong tệp requirements phù hợp và hướng dẫn lệnh chạy trong README.
+
+### 13.3. Trình bày và diễn giải
+
+- Hiển thị rõ support, confidence, lift và số giỏ hỗ trợ của luật; khi so sánh giữa các nhóm, hiển thị số giỏ hàng của từng phạm vi.
+- Phân biệt số khách hàng, số hóa đơn và số dòng sản phẩm; ghi đơn vị cho các chỉ số và biểu đồ.
+- Cho phép xem đặc điểm RFM và phân khúc của khách hàng, tra cứu luật theo sản phẩm và đối chiếu luật theo phân khúc với luật toàn cục khi có dữ liệu phù hợp.
+- Mô tả kết quả là liên hệ mua chung trong dữ liệu lịch sử. Không khẳng định khả năng gợi ý tốt hơn hoặc tăng doanh thu khi chưa có đánh giá tương ứng.
+- Đối chiếu số liệu trên dashboard với các tệp kết quả dùng cho báo cáo; giải thích rõ nếu khác phiên bản dữ liệu hoặc cấu hình.

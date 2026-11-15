@@ -1,222 +1,128 @@
-# Online Retail — Data Mining
+# Retail Lens — Online Retail Data Mining
 
-Đồ án khai phá dữ liệu giao dịch bán lẻ, tập trung vào **Clustering** và **Association Rule Mining**, sau đó kết hợp hai kết quả để phân tích hành vi mua sắm theo phân khúc khách hàng.
+Phân tích dữ liệu bán lẻ trực tuyến: tiền xử lý và EDA, phân khúc khách hàng theo RFM bằng K-Means/Agglomerative, Apriori/FP-Growth, luật theo phân khúc, đánh giá kết quả và dashboard Streamlit.
 
-## Dataset
+## Bắt đầu
 
-- **Nguồn:** [Online Retail — Kaggle (tunguz)](https://www.kaggle.com/datasets/tunguz/online-retail)
-- **File nhóm sử dụng:** `data/raw/Online_Retail.csv`
-- Dữ liệu gốc và dữ liệu đã làm sạch **không được commit lên GitHub**. Mỗi thành viên tải CSV từ Kaggle và chạy cùng pipeline tiền xử lý để tạo dữ liệu cục bộ.
-
-## Bài toán
-
-1. **Clustering:** Phân nhóm khách hàng theo đặc trưng RFM (Recency, Frequency, Monetary) bằng K-Means và Agglomerative Clustering.
-2. **Association Rule Mining:** Phân tích giỏ hàng theo `InvoiceNo`, khai phá frequent itemsets và luật mua chung bằng Apriori và FP-Growth.
-3. **Tích hợp:** So sánh luật kết hợp giữa các nhóm khách hàng được xác định bởi Clustering.
-
-## Phân công & deadline
-
-| Công việc | Phụ trách | Deadline |
-|---|---|---|
-| Data Processing (Data Understanding, EDA, Cleaning) | **Kiên Đỗ** | **28/10/2026** |
-| Clustering | **Kiên Nguyễn** | **01/11/2026** |
-| Association Rule Mining | **Quý** | **01/11/2026** |
-| Clustering + Association Rule Mining | **Quý** | **05/11/2026** |
-| Evaluation & tổng hợp kết quả | **Quân Văn** | **10/11/2026** |
-
-## Cấu trúc thư mục
-
-```text
-ONL_RETAIL_DM/
-├── data/
-│   ├── raw/                 # Online_Retail.csv (không commit)
-│   └── processed/           # Dữ liệu sinh từ preprocessing (không commit)
-├── notebooks/               # EDA và thực nghiệm
-├── src/                     # Mã nguồn xử lý, mô hình, đánh giá
-│   ├── data/                # Data Processing
-│   ├── clustering/          # RFM, thực nghiệm, chọn mô hình
-│   └── association/         # ARM, luật theo cụm, đối chiếu, độ bền
-├── tests/                   # Unit tests (python -m unittest discover -s tests)
-├── results/
-│   ├── figures/
-│   └── metrics/
-├── reports/
-├── .gitignore
-├── AGENTS.md
-├── README.md
-├── requirements.txt
-└── requirements-lock.txt
-```
-
-## Thiết lập & làm việc nhóm
+Môi trường kiểm tra bàn giao: **Python 3.12, Windows 64-bit**. Các lệnh bên dưới chạy từ thư mục gốc repository. Cần tải đúng branch chứa dashboard nếu PR chưa được merge vào main.
 
 ```powershell
+python --version
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements-dashboard-lock.txt
+python -m pip check
 ```
 
-1. Tải `Online_Retail.csv` từ Kaggle vào `data/raw/` (không thay đổi file gốc).
-2. Chạy bước Data Processing theo hướng dẫn/code do **Kiên Đỗ** bàn giao để tạo file trong `data/processed/`.
-3. Clustering và Association Rule Mining sử dụng cùng phiên bản dữ liệu sạch; Quý tích hợp, Quân Văn đánh giá cuối kỳ.
-4. Mỗi người làm việc trên branch riêng và tạo Pull Request vào `main`.
+Nếu PowerShell không cho kích hoạt, dùng trực tiếp `.\.venv\Scripts\python.exe` thay cho `python`. Trên Linux/macOS kích hoạt bằng `source .venv/bin/activate`; các lệnh Python giống nhau, nhưng kết quả kiểm tra bàn giao không xác nhận mọi hệ điều hành.
 
-> Lệnh chạy Data Processing được trình bày bên dưới. Xem `AGENTS.md` để biết giao diện dữ liệu và quy tắc kỹ thuật.
+Nếu đã có `.venv` dùng cho công việc khác, tạo môi trường mới với tên khác (ví dụ `.venv-retail`) và đổi đường dẫn kích hoạt tương ứng, thay vì trộn các bộ thư viện.
 
-## Chạy Data Processing
-
-Từ thư mục gốc, sau khi kích hoạt môi trường:
+### Xem dashboard với kết quả đã lưu
 
 ```powershell
-python -m src.data.preprocessing
-python -m unittest discover -s tests -v
+python -m streamlit run app.py
 ```
 
-Notebook: `notebooks/01_data_processing.ipynb`. Dữ liệu mua hàng sạch:
-`data/processed/cleaned_transactions.csv` (CSV fallback, không cần thêm engine Parquet).
-Nhật ký: `results/metrics/cleaning_audit.csv`; thống kê: `results/metrics/data_profile.json`;
-biểu đồ: `results/figures/`; kết quả thực tế: `reports/data_processing_results.md`.
-Quy tắc, kiểu dữ liệu và giới hạn bàn giao: `reports/data_processing_methodology.md`.
-Không commit các file giao dịch trong `data/`; pipeline chưa xây dựng RFM, ma trận giỏ hàng hoặc thuật toán khai phá.
+Mở địa chỉ Local URL mà terminal hiển thị. Có thể xem tổng quan, biểu đồ phân cụm theo k = 2…8, tra cứu luật và so sánh các phân khúc bằng bảng tổng hợp đã có trên Git. **Tra cứu từng khách cần tạo dữ liệu cục bộ** bằng pipeline bên dưới; dữ liệu giao dịch và mã khách không được đóng gói lên Git.
 
-## Xây dựng RFM cho Clustering
+Nếu Streamlit hỏi email trong lần chạy đầu, để trống và nhấn Enter. Không cần tài khoản Streamlit để chạy cục bộ. Với notebook, chọn interpreter/kernel của môi trường `.venv` vừa cài.
 
-Sau khi chạy preprocessing, từ thư mục gốc:
+Dashboard không huấn luyện lại khi chuyển trang hoặc thay bộ lọc. Nhãn cụm không có thứ hạng và không tương ứng giữa các cấu hình. Tên mô tả chỉ phản ánh đặc điểm chung; Monetary chưa trừ hoàn trả. Luật mua kèm dùng K-Means k = 2 đã chọn cho dự án.
+
+## Dữ liệu và chạy toàn bộ pipeline
+
+Tải CSV từ [Online Retail trên Kaggle](https://www.kaggle.com/datasets/tunguz/online-retail). Tạo thư mục nếu chưa có:
 
 ```powershell
-python -m src.clustering.rfm
+New-Item -ItemType Directory -Force data/raw
 ```
 
-Module đọc `data/processed/cleaned_transactions.csv`, chỉ dùng dòng có CustomerID,
-và xuất `data/processed/customer_rfm.csv` gồm CustomerID, Recency, Frequency, Monetary.
-Recency tính theo ngày lịch với ngày tham chiếu mặc định là ngày cuối trong toàn bộ
-dữ liệu sạch + 1 ngày; Frequency đếm InvoiceNo khác nhau; Monetary cộng LineAmount,
-không phải giá trị ròng sau hoàn trả. Chưa biến đổi log, chuẩn hóa hoặc phân cụm.
-
-Tóm tắt kiểm tra và số dòng thiếu CustomerID lưu tại `.local-notes/rfm_summary.json`.
-CLI hỗ trợ `--input`, `--output`, `--summary` và `--reference-date YYYY-MM-DD`.
-Dữ liệu và tóm tắt cục bộ không commit. Chạy `python -m unittest discover -s tests -v`
-sau khi tạo RFM để kiểm tra cả preprocessing và RFM trên dataset thực tế.
-
-## Phân tích và chuẩn hóa RFM
+Đặt đúng tệp tại `data/raw/Online_Retail.csv`. Đây là dữ liệu gốc không chỉnh sửa, đọc bằng CP1252; không thay bằng dữ liệu giả hoặc tệp Excel đổi đuôi. Dữ liệu đã xử lý trong `data/processed/` được tạo bằng mã nguồn.
 
 ```powershell
-python -m src.clustering.features
+python -m src.pipeline
 ```
 
-Đọc `customer_rfm.csv`, giữ toàn bộ khách hàng và tạo hai phương án:
-`data/processed/rfm_standardized.csv` và `data/processed/rfm_log1p_standardized.csv`.
-CustomerID chỉ là khóa ghép, không đưa vào mô hình. Mỗi phương án fit StandardScaler
-riêng (độ lệch chuẩn tổng thể, ddof=0). Không thay đổi bảng RFM gốc.
+Lệnh chạy tuần tự các module hiện có, dừng ngay khi một bước thất bại. Bước khai phá luật chạy nhiều ngưỡng, có thể mất nhiều phút. Không cần tạo trước dữ liệu trung gian. Đầu ra gồm CSV, biểu đồ, báo cáo Markdown và kết quả Evaluation; pipeline không biên dịch LaTeX.
 
-Notebook `notebooks/02_clustering.ipynb` trình bày thống kê, biểu đồ và nhận xét;
-chọn kernel `.venv` để chạy lại. Thống kê và tham số lưu tại
-`results/metrics/clustering_rfm_*` và `clustering_feature_config.json`.
-Hình PNG 300 dpi và SVG lưu tại `results/figures/clustering_*`.
-Module tự kiểm tra mean/std, biến đổi ngược, đọc lại CSV và hash đầu vào.
-Chưa chọn phương án cuối cùng trước khi so sánh kết quả phân cụm.
-
-## Thực nghiệm Clustering
-
-Sau khi tạo cả hai bảng đặc trưng:
-
-```powershell
-python -m src.clustering.experiments
-python -m unittest discover -s tests -v
-```
-
-Mặc định chạy 28 cấu hình: hai phương án đặc trưng, K-Means và Agglomerative
-(Ward/Euclidean), k=2..8. Có thể giới hạn bằng `--k 2 3 4`; tests kiểm tra lưới
-mặc định cần kết quả đủ 28 cấu hình. K-Means dùng n_init=20, seed=42, max_iter=300.
-Silhouette tính trên toàn bộ khách, không lấy mẫu. Thời gian fit và metrics tách riêng;
-đo một lần với một luồng tính toán, không xem là benchmark.
-
-Kết quả chung nằm trong `results/metrics/clustering_experiments.csv`,
-`clustering_cluster_profiles.csv`, `clustering_candidates.csv`,
-`clustering_seed_stability.csv` và `clustering_experiment_config.json`.
-Hình so sánh metrics, thời gian và hồ sơ ứng viên lưu PNG/SVG trong results/figures.
-Notebook `02_clustering.ipynb` đọc các kết quả này và chỉ hiển thị dữ liệu tổng hợp.
-
-`data/processed/clustering_assignments.csv` giữ nhãn từng khách cho từng cấu hình,
-không commit. Bốn ứng viên được lấy theo Silhouette cao nhất trong từng cặp
-phương án/thuật toán để xem xét, không tự chọn mô hình cuối cùng. Hai ứng viên
-K-Means được kiểm tra thêm seed 0, 21, 84, so với seed 42 bằng adjusted Rand index.
-Chưa xuất customer_segments.csv; cần xem kích thước, RFM gốc, metrics và hạn chế
-trước khi chọn kết quả bàn giao. Mã cụm không có thứ hạng và không tương ứng trực
-tiếp giữa các cấu hình. Đầu vào và tham số tiền xử lý được kiểm tra trước khi chạy.
-
-## Chọn mô hình và xuất phân khúc
-
-```powershell
-python -m src.clustering.selection
-python -m unittest discover -s tests -v
-```
-
-Lựa chọn được tài liệu hóa: log1p(RFM) → StandardScaler → K-Means k=2, seed=42.
-Module đối chiếu với Agglomerative log k=2, ghép nhãn theo độ trùng khách lớn nhất,
-refit hai ứng viên để kiểm chứng nhãn đã lưu và xuất
-`data/processed/customer_segments.csv` (CustomerID,cluster; không commit).
-Đây là lựa chọn cụ thể của dự án, không phải bộ chọn tự động cho mọi dataset.
-Đọc lý do, đánh đổi và quy trình bàn giao tại `reports/clustering_results.md`.
-Cấu hình cuối cùng ở `results/metrics/clustering_selection.json`;
-config thực nghiệm cũ giữ nguyên trạng thái chưa chọn tại thời điểm chạy lưới.
-Khi ghép dữ liệu, đọc CustomerID dạng string và dùng khóa, không dùng thứ tự dòng.
-
-## Association Rule Mining
-
-```powershell
-python -m src.association.experiments      # lưới thuật toán/tham số (khoảng 10 phút)
-python -m src.association.robustness       # support theo khách, ổn định theo thời gian
-```
-
-Giỏ hàng là `InvoiceNo`, item là `StockCode`. Phương pháp, tham số và kết quả ở
-`reports/association_methodology.md` và `reports/association_results.md`;
-notebook `notebooks/02_association_rules.ipynb`.
-
-## Clustering + Association Rule Mining
-
-```powershell
-python -m src.association.cluster_arm      # luật theo cụm, so sánh, bootstrap, mốc ngẫu nhiên (vài giây)
-python -m src.association.cluster_report   # biểu đồ và báo cáo
-```
-
-Cần `data/processed/customer_segments.csv` và `customer_rfm.csv` (tạo bằng pipeline clustering).
-Nhãn được ghép với giao dịch theo `CustomerID`; hóa đơn không có `CustomerID` không có cụm.
-Tên cụm (`engaged`, `occasional`) đặt theo hồ sơ RFM chứ không theo số nhãn. Kết quả ở
-`reports/cluster_association_results.md` và `notebooks/03_cluster_association.ipynb`.
-
-Phân tích bổ sung không phụ thuộc ngưỡng, trên giỏ theo khách (có kiểm soát số mã và cơ hội mua):
-
-```powershell
-python -m src.association.cluster_contrast         # vài giây
-python -m src.association.cluster_contrast_report  # biểu đồ và reports/cluster_contrast_results.md
-```
-
-Kiểm tra độ bền với cách chia khác và chẩn đoán tần suất mua (chỉ để kiểm tra, cách chia chính vẫn là K-Means k=2):
-
-```powershell
-python -m src.association.cluster_robustness   # Agglomerative k=2 -> reports/cluster_robustness_results.md
-python -m src.association.cluster_diagnostics  # phân tầng thêm theo số hóa đơn -> reports/cluster_diagnostics_results.md
-```
-
-Kết quả: với cách chia Agglomerative k=2, kết luận của phân tích theo khách **không bền** nếu chỉ kiểm soát số mã sản phẩm;
-khi kiểm soát thêm số hóa đơn thì phần khác biệt biến mất ở cả hai cách chia (số hóa đơn gần với đặc trưng Frequency dùng để phân cụm).
-Vì vậy chưa có bằng chứng vững rằng hai cụm khác nhau về xu hướng mua kèm; kết luận chỉ chắc với cách chia chính và là mô tả tương quan, không phải nhân quả.
-
-### Đầu vào và đầu ra của phần tích hợp
-
-| Bước | Đầu vào | Đầu ra |
+| Bước | Lệnh riêng | Đầu ra chính |
 |---|---|---|
-| `cluster_arm` | `data/processed/cleaned_transactions.csv`, `customer_segments.csv`, `customer_rfm.csv` | `results/metrics/cluster_association/` (luật theo cụm, `rule_comparison.csv`, `overlap.csv`, `random_baseline.csv`) |
-| `cluster_report` | kết quả `cluster_arm` | `results/figures/cluster_association/`, `reports/cluster_association_results.md` |
-| `cluster_contrast` | như `cluster_arm`; đọc thêm `rule_comparison.csv` | `results/metrics/cluster_contrast/` (`itemset_contrast.csv`, `rule_contrast.csv`, độ nhạy) |
-| `cluster_contrast_report` | kết quả `cluster_contrast` | `results/figures/cluster_contrast/`, `reports/cluster_contrast_results.md` |
-| `cluster_robustness` | `clustering_assignments.csv` (mọi cấu hình của Clustering) | `results/metrics/cluster_robustness/`, `reports/cluster_robustness_results.md` |
-| `cluster_diagnostics` | kết quả `cluster_robustness` | `results/metrics/cluster_diagnostics/`, `reports/cluster_diagnostics_results.md` |
+| Làm sạch, EDA | `python -m src.data.preprocessing` | `data/processed/cleaned_transactions.csv`, nhật ký và biểu đồ |
+| Tạo RFM | `python -m src.clustering.rfm` | `customer_rfm.csv` |
+| Biến đổi, chuẩn hóa | `python -m src.clustering.features` | Hai bảng đặc trưng RFM |
+| Phân cụm | `python -m src.clustering.experiments` | 28 cấu hình, nhãn từng khách, bảng chỉ số |
+| Chọn mô hình | `python -m src.clustering.selection` | `customer_segments.csv` và đối chiếu hai mô hình |
+| Apriori/FP-Growth | `python -m src.association.experiments` | Tập phổ biến, luật, benchmark |
+| Độ ổn định luật | `python -m src.association.robustness` | Đối chiếu theo khách và thời gian |
+| Luật theo cụm | `python -m src.association.cluster_arm` | Luật toàn cục, theo cụm, bootstrap, so sánh |
+| Hình/báo cáo tích hợp | `python -m src.association.cluster_report` | Biểu đồ và báo cáo Markdown |
+| Đối chiếu theo khách | `python -m src.association.cluster_contrast` | Khác biệt mua chung có kiểm soát độ rộng giỏ |
+| Báo cáo đối chiếu | `python -m src.association.cluster_contrast_report` | Biểu đồ và báo cáo Markdown |
+| Độ bền phân khúc | `python -m src.association.cluster_robustness` | Đối chiếu với Agglomerative |
+| Chẩn đoán tần suất | `python -m src.association.cluster_diagnostics` | Kiểm soát thêm số hóa đơn |
+| Evaluation | `python -m src.evaluation.run_all` | Tái tính và kiểm tra kết quả |
 
-Thứ tự chạy: pipeline Clustering đến `src.clustering.selection`, rồi `cluster_arm`, `cluster_report`, `cluster_contrast`, `cluster_contrast_report`, `cluster_robustness`, `cluster_diagnostics`.
-Cụm được đặt tên theo hồ sơ RFM; nếu hồ sơ mơ hồ, mã dừng với lỗi thay vì đoán. Đây là các điểm Evaluation (Quân Văn) nên đọc trước:
-giỏ theo hóa đơn (`cluster_arm`) và giỏ theo khách (`cluster_contrast`) là hai đơn vị khác nhau nên không so trực tiếp từng con số.
+Có thể tiếp tục từ một bước sau khi đã tạo đủ đầu vào, ví dụ:
 
-Lưu ý: hai bước trong `cluster_contrast` (chọn số tầng theo độ cân bằng, hiệu chỉnh cơ hội mua) được thêm **sau khi xem kết quả đầu tiên**,
-còn tiêu chí ở `cluster_robustness` được đặt trước khi chạy cách chia thay thế; chi tiết ở các báo cáo tương ứng.
+```powershell
+python -m src.pipeline --from-step src.association.experiments
+```
+
+Để chuẩn bị riêng dữ liệu tra cứu khách trước khi chạy ARM:
+
+```powershell
+python -m src.pipeline --to-step src.clustering.selection
+```
+
+Kết quả theo từng khách và giao dịch nằm cục bộ. Nếu có đủ cặp RFM/nhãn tiêu chuẩn, dashboard đọc trực tiếp; nếu chưa có, có thể dùng cặp đã tái tạo trong `data/processed/evaluation/`, sau khi đối chiếu với bảng đặc điểm cụm.
+
+## Kiểm thử và chuẩn hóa mã
+
+Chạy sau khi hoàn thành pipeline; nhiều kiểm thử cần CSV gốc và dữ liệu trung gian thực:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Chạy riêng dashboard bằng các kết quả đã lưu:
+
+```powershell
+python -m unittest discover -s tests -p test_dashboard.py -v
+```
+
+Kiểm thử tra cứu khách cần dữ liệu cục bộ. Kết quả test bị bỏ qua do thiếu dữ liệu không được xem là đã xác nhận nghiệp vụ đó hoạt động.
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m ruff format --check app.py src tests
+python -m ruff check app.py src tests
+```
+
+`requirements-dashboard-lock.txt` khóa bộ thư viện bàn giao, bao gồm dashboard và pipeline. `requirements-lock.txt` trỏ đến bộ phiên bản pipeline đã được kiểm tra trong `requirements-evaluation-verified.txt`. `requirements.txt` và `requirements-dashboard.txt` dành cho phát triển với khoảng phiên bản, không phải lựa chọn ưu tiên để tái lập.
+
+## Cấu trúc và tài liệu
+
+- `app.py`: điểm vào Streamlit.
+- `src/data/`, `src/clustering/`, `src/association/`, `src/evaluation/`: các nghiệp vụ phân tích.
+- `src/pipeline.py`: chạy các module theo thứ tự phụ thuộc.
+- `src/dashboard/data.py`: đọc và đối chiếu kết quả; không huấn luyện lại.
+- `src/dashboard/ui.py`, `styles.css`: component và giao diện.
+- `src/dashboard/icons/`: SVG Lucide cục bộ kèm giấy phép; không dùng CDN.
+- `notebooks/`: notebook phân tích; chạy bằng kernel của cùng môi trường Python, sau khi chuẩn bị dữ liệu cần thiết.
+- `results/metrics/`, `results/figures/`: bảng tổng hợp và biểu đồ.
+- `reports/*.md`: phương pháp, kết quả và hạn chế theo từng phần.
+- `reports/final_report/main.pdf`: báo cáo cuối kỳ; nguồn LaTeX chỉ giữ cục bộ.
+- `AGENTS.md`: quy định làm việc và phân công nhóm.
+
+Dữ liệu gốc, dữ liệu đã xử lý, môi trường ảo, `.review/`, `.local-notes/`, nguồn LaTeX và ZIP LaTeX không được commit. Một bản clone không có dữ liệu cá nhân là có chủ ý; người chạy phải tải CSV và tạo lại đầu vào trước khi tra cứu khách.
+
+## Giới hạn diễn giải
+
+- Mỗi hóa đơn là một giỏ; Quantity không nhân số lần xuất hiện khi tính support.
+- Hóa đơn thiếu CustomerID được giữ cho ARM toàn cục nhưng không tự gán phân khúc.
+- Luật theo hóa đơn và phân tích bổ sung theo khách dùng mẫu số khác nhau.
+- Support theo cụm phụ thuộc quy mô nhóm; không đồng nhất “không đạt ngưỡng” với “không xuất hiện”.
+- Lift cao chưa xác nhận chất lượng gợi ý hay tác động doanh thu.
+- Các bước bootstrap, kiểm tra seed và chia theo thời gian không phải K-fold cross-validation.
+- Thời gian chạy và mã băm tệp kết quả có thể thay đổi theo môi trường; đọc cảnh báo provenance của Evaluation thay vì bỏ qua hoặc sửa số liệu để khớp.
