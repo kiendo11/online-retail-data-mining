@@ -7,6 +7,7 @@ import streamlit as st
 
 from src.dashboard import data, ui
 from src.dashboard import icons
+from src.dashboard.processing import render_processing
 
 st.set_page_config(page_title="Retail Lens · Online Retail", layout="wide")
 ui.setup()
@@ -119,10 +120,7 @@ def overview():
             "Xếp hạng theo tổng Quantity. Mua số lượng lớn trong một hóa đơn chưa đồng nghĩa xuất hiện trong nhiều giỏ."
         )
     with st.expander("Dữ liệu được làm sạch như thế nào?", key="cleaning_explanation"):
-        table(data.csv(data.METRICS + "cleaning_audit.csv"))
-        st.write(
-            "Hóa đơn thiếu mã khách hàng được giữ cho khai phá luật toàn cục, nhưng không được gán phân khúc."
-        )
+        render_processing(profile)
 
 
 def segments():

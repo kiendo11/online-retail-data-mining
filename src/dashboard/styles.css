@@ -10,6 +10,33 @@
     line-height: 1.5;
     color: #115E59;
 }
+[data-testid="stMain"] .st-key-cleaning_explanation [data-testid="stMarkdown"] p,
+[data-testid="stMain"] .st-key-cleaning_explanation [data-testid="stMarkdown"] li {
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.7;
+}
+[data-testid="stMain"] .st-key-cleaning_explanation [data-testid="stMarkdownContainer"] h4 {
+    color: #115E59;
+    font-size: 18px;
+    padding-top: 16px;
+}
+[data-testid="stMain"] .st-key-cleaning_explanation [role="tablist"] {
+    gap: 8px;
+    flex-wrap: wrap;
+    height: auto;
+}
+[data-testid="stMain"] .st-key-cleaning_explanation [role="tab"] {
+    height: auto;
+    min-height: 44px;
+    white-space: normal;
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+[data-testid="stMain"] .st-key-cleaning_explanation [role="tab"][aria-selected="true"] {
+    background: #CCFBF1;
+    color: #115E59;
+}
 [data-testid="stMain"] { background: #F8FAFC; }
 [data-testid="stMain"] .block-container { padding-top: 2.5rem; max-width: 1440px; }
 [data-testid="stMain"] h1 { color: #0F172A; letter-spacing: -1.4px; }
