@@ -19,6 +19,9 @@ htmlcov/
 .vscode/settings.json
 .local-notes/
 .review/
+/AGENTS.md
+/.agents/
+/.codex/
 /Danh sách BTL.pdf
 
 # Final report: publish only the compiled PDF

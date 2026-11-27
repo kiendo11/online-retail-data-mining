@@ -118,7 +118,6 @@ python -m ruff check app.py src tests
 - [Đánh giá tổng hợp](reports/evaluation_results.md), [phụ lục kỹ thuật](reports/evaluation_technical_appendix.md), [kiểm chứng bàn giao](reports/handoff_verification.md).
 - Phân tích theo khách: [đối chiếu](reports/cluster_contrast_results.md), [độ bền](reports/cluster_robustness_results.md), [tần suất mua](reports/cluster_diagnostics_results.md).
 - `reports/final_report/main.pdf`: báo cáo cuối kỳ; nguồn LaTeX chỉ giữ cục bộ.
-- `AGENTS.md`: quy định làm việc và phân công nhóm.
 
 Dữ liệu gốc, dữ liệu đã xử lý, môi trường ảo, `.review/`, `.local-notes/`, nguồn LaTeX và ZIP LaTeX không được commit. Một bản clone không có dữ liệu cá nhân là có chủ ý; người chạy phải tải CSV và tạo lại đầu vào trước khi tra cứu khách.
 
