@@ -24,15 +24,13 @@ Nếu đã có `.venv` dùng cho công việc khác, tạo môi trường mới 
 python -m streamlit run app.py
 ```
 
-Mở Local URL trong terminal. Dashboard gồm tổng quan, phân cụm k = 2–8, sản phẩm mua kèm và so sánh phân khúc. Các bảng kết quả tổng hợp và danh mục tên sản phẩm được cung cấp sẵn trên Git; tra cứu từng khách cần kết quả pipeline cục bộ.
+Mở Local URL trong terminal. Dashboard gồm tổng quan, phân cụm k = 2–8, sản phẩm mua kèm và so sánh phân khúc. Các bảng kết quả tổng hợp được cung cấp sẵn trên Git; tra cứu từng khách cần kết quả pipeline cục bộ.
 
 Dashboard không huấn luyện lại khi chuyển trang hoặc thay bộ lọc. Nhãn cụm không có thứ hạng và không tương ứng giữa các cấu hình. Tên mô tả chỉ phản ánh đặc điểm chung; Monetary chưa trừ hoàn trả. Luật mua kèm dùng K-Means k = 2 đã chọn cho dự án.
 
 Trang Phân khúc khách hàng có bảng đối chiếu K-Means và Agglomerative tại cùng k đang chọn (2–8), trên log-RFM đã chuẩn hóa: Silhouette, Davies–Bouldin, Calinski–Harabasz và thời gian phân cụm đã lưu. Thời gian không bao gồm tiền xử lý hay tính metric và phụ thuộc môi trường thực nghiệm.
 
 Trang So sánh phân khúc dùng ngưỡng support đang chọn ở Sản phẩm mua kèm (mặc định 1%, theo cấu hình khai phá đã lưu), hiển thị đường ngưỡng và trạng thái đạt/chưa đạt cho từng phạm vi. Đây là đối chiếu support của các luật đã đếm lại, không khai phá lại hoặc xác nhận luật đạt cả confidence và lift.
-
-Tên sản phẩm đọc từ `results/metrics/product_names.csv`, được cung cấp sẵn trong repository. Không cần chạy `python -m src.dashboard.catalog` để mở UI từ bản clone. Khi dữ liệu sạch thay đổi, chạy lệnh này để cập nhật danh mục; mỗi mã dùng mô tả xuất hiện nhiều nhất, hòa thì chọn theo thứ tự chữ cái. Danh mục chỉ chứa mã và tên sản phẩm, không chứa giao dịch hoặc định danh khách.
 
 ## Dữ liệu và chạy toàn bộ pipeline
 
@@ -46,7 +44,6 @@ New-Item -ItemType Directory -Force data/raw
 
 ```powershell
 python -m src.pipeline
-python -m src.dashboard.catalog
 ```
 
 Lệnh chạy tuần tự các module hiện có, dừng ngay khi một bước thất bại. Bước khai phá luật chạy nhiều ngưỡng, có thể mất nhiều phút. Không cần tạo trước dữ liệu trung gian. Đầu ra gồm CSV, biểu đồ, báo cáo Markdown và kết quả Evaluation; pipeline không biên dịch LaTeX.
@@ -54,7 +51,6 @@ Lệnh chạy tuần tự các module hiện có, dừng ngay khi một bước 
 | Bước | Lệnh riêng | Đầu ra chính |
 |---|---|---|
 | Làm sạch, EDA | `python -m src.data.preprocessing` | `data/processed/cleaned_transactions.csv`, nhật ký và biểu đồ |
-| Cập nhật danh mục tên sau tiền xử lý | `python -m src.dashboard.catalog` | `results/metrics/product_names.csv` |
 | Tạo RFM | `python -m src.clustering.rfm` | `customer_rfm.csv` |
 | Biến đổi, chuẩn hóa | `python -m src.clustering.features` | Hai bảng đặc trưng RFM |
 | Phân cụm | `python -m src.clustering.experiments` | 28 cấu hình, nhãn từng khách, bảng chỉ số |

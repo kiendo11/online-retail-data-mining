@@ -21,8 +21,8 @@ Các sửa đổi UI cuối tháng 11 được kiểm tra riêng bằng 12 kiể
 ## 3. Điều kiện chạy từ bản clone
 
 1. Dùng Python 3.12, tạo môi trường mới và cài `requirements-dashboard-lock.txt`.
-2. Để xem dashboard với kết quả tổng hợp đã lưu, chạy `python -m streamlit run app.py`. Danh mục `results/metrics/product_names.csv` được cung cấp sẵn; không cần tạo lại trước khi mở UI.
+2. Để xem dashboard với kết quả tổng hợp đã lưu, chạy `python -m streamlit run app.py`.
 3. Để tái lập toàn bộ pipeline hoặc tra cứu từng khách, tải Online Retail từ Kaggle, đặt tại `data/raw/Online_Retail.csv`, rồi chạy `python -m src.pipeline`.
-4. Khi dữ liệu sạch thay đổi, chạy `python -m src.dashboard.catalog` để cập nhật danh mục tên sản phẩm. Notebook và kiểm thử chạy theo [README](../README.md).
+4. Notebook và kiểm thử chạy theo [README](../README.md).
 
 Dữ liệu giao dịch và nhãn từng khách phải được tạo cục bộ, không đưa lên Git. Thời gian đo phụ thuộc máy và môi trường; bằng chứng Windows/Python 3.12 không xác nhận mọi hệ điều hành hoặc phiên bản khác.
