@@ -1,6 +1,6 @@
-# Clustering + Association Rule Mining: luật kết hợp theo cụm khách hàng
+# Kết quả luật kết hợp theo phân khúc
 
-*Tài liệu này được sinh tự động bởi `src/association/cluster_report.py` từ các file trong `results/metrics/cluster_association/`. Mọi số liệu là kết quả đo thực tế của lần chạy đã ghi; không có số nhập tay.*
+Nguồn: `results/metrics/cluster_association/`. Tái tạo bằng `python -m src.association.cluster_arm` và `python -m src.association.cluster_report`.
 
 ## 1. Dữ liệu, tham số và cách ghép
 
@@ -48,11 +48,6 @@
 | JUMBO BAG PINK POLKADOT | JUMBO BAG RED RETROSPOT | 477 | 3.42% | 0.64 | 6.6 | 194 |
 | ALARM CLOCK BAKELIKE GREEN | ALARM CLOCK BAKELIKE RED | 476 | 3.41% | 0.68 | 12.6 | 196 |
 | ALARM CLOCK BAKELIKE RED | ALARM CLOCK BAKELIKE GREEN | 476 | 3.41% | 0.63 | 12.6 | 196 |
-| LUNCH BAG SUKI DESIGN | LUNCH BAG RED RETROSPOT | 455 | 3.26% | 0.51 | 6.4 | 192 |
-| LUNCH BAG  BLACK SKULL. | LUNCH BAG RED RETROSPOT | 453 | 3.24% | 0.50 | 6.3 | 197 |
-| LUNCH BAG PINK POLKADOT | LUNCH BAG RED RETROSPOT | 452 | 3.24% | 0.58 | 7.3 | 194 |
-| GREEN REGENCY TEACUP AND SAUCER | ROSES REGENCY TEACUP AND SAUCER | 422 | 3.02% | 0.80 | 18.1 | 204 |
-| ROSES REGENCY TEACUP AND SAUCER | GREEN REGENCY TEACUP AND SAUCER | 422 | 3.02% | 0.69 | 18.1 | 204 |
 
 **occasional**
 
@@ -61,14 +56,11 @@
 | GREEN REGENCY TEACUP AND SAUCER | ROSES REGENCY TEACUP AND SAUCER | 119 | 2.68% | 0.73 | 19.3 | 107 |
 | ROSES REGENCY TEACUP AND SAUCER | GREEN REGENCY TEACUP AND SAUCER | 119 | 2.68% | 0.71 | 19.3 | 107 |
 | PINK REGENCY TEACUP AND SAUCER | GREEN REGENCY TEACUP AND SAUCER | 108 | 2.43% | 0.89 | 24.1 | 101 |
-| GREEN REGENCY TEACUP AND SAUCER | PINK REGENCY TEACUP AND SAUCER | 108 | 2.43% | 0.66 | 24.1 | 101 |
-| RED HANGING HEART T-LIGHT HOLDER | WHITE HANGING HEART T-LIGHT HOLDER | 98 | 2.21% | 0.71 | 6.7 | 89 |
-| ROSES REGENCY TEACUP AND SAUCER | REGENCY CAKESTAND 3 TIER | 96 | 2.16% | 0.57 | 6.1 | 90 |
-| PINK REGENCY TEACUP AND SAUCER | ROSES REGENCY TEACUP AND SAUCER | 92 | 2.07% | 0.75 | 19.9 | 85 |
-| ROSES REGENCY TEACUP AND SAUCER | PINK REGENCY TEACUP AND SAUCER | 92 | 2.07% | 0.55 | 19.9 | 85 |
 
 Lift cao không đủ để kết luận luật hữu ích khi support thấp: luật có count thấp thường có lift dao động mạnh. Cột `Số khách` cho biết số khách phân biệt đứng sau luật (trong cụm có 1,662 khách `engaged`, 2,672 khách `occasional`).
 Số khách tối thiểu đứng sau một luật: `engaged` 64, `occasional` 37; số hóa đơn trên mỗi khách đứng sau luật có trung vị 1.87 (`engaged`) và 1.06 (`occasional`).
+
+Danh sách đầy đủ nằm trong `results/metrics/cluster_association/rules_relative.csv`.
 
 ## 4. So sánh giữa các cụm
 

@@ -4,7 +4,7 @@ Phân tích dữ liệu bán lẻ trực tuyến: tiền xử lý và EDA, phân
 
 ## Bắt đầu
 
-Môi trường kiểm tra bàn giao: **Python 3.12, Windows 64-bit**. Các lệnh bên dưới chạy từ thư mục gốc repository. Cần tải đúng branch chứa dashboard nếu PR chưa được merge vào main.
+Môi trường kiểm tra bàn giao: **Python 3.12, Windows 64-bit**. Các lệnh bên dưới chạy từ thư mục gốc repository.
 
 ```powershell
 python --version
@@ -24,11 +24,13 @@ Nếu đã có `.venv` dùng cho công việc khác, tạo môi trường mới 
 python -m streamlit run app.py
 ```
 
-Mở địa chỉ Local URL mà terminal hiển thị. Có thể xem tổng quan, biểu đồ phân cụm theo k = 2…8, tra cứu luật và so sánh các phân khúc bằng bảng tổng hợp đã có trên Git. **Tra cứu từng khách cần tạo dữ liệu cục bộ** bằng pipeline bên dưới; dữ liệu giao dịch và mã khách không được đóng gói lên Git.
-
-Nếu Streamlit hỏi email trong lần chạy đầu, để trống và nhấn Enter. Không cần tài khoản Streamlit để chạy cục bộ. Với notebook, chọn interpreter/kernel của môi trường `.venv` vừa cài.
+Mở Local URL trong terminal. Dashboard gồm tổng quan, phân cụm k = 2–8, sản phẩm mua kèm và so sánh phân khúc. Các bảng kết quả tổng hợp được cung cấp sẵn trên Git; tra cứu từng khách cần kết quả pipeline cục bộ.
 
 Dashboard không huấn luyện lại khi chuyển trang hoặc thay bộ lọc. Nhãn cụm không có thứ hạng và không tương ứng giữa các cấu hình. Tên mô tả chỉ phản ánh đặc điểm chung; Monetary chưa trừ hoàn trả. Luật mua kèm dùng K-Means k = 2 đã chọn cho dự án.
+
+Trang Phân khúc khách hàng có bảng đối chiếu K-Means và Agglomerative tại cùng k đang chọn (2–8), trên log-RFM đã chuẩn hóa: Silhouette, Davies–Bouldin, Calinski–Harabasz và thời gian phân cụm đã lưu. Thời gian không bao gồm tiền xử lý hay tính metric và phụ thuộc môi trường thực nghiệm.
+
+Trang So sánh phân khúc dùng ngưỡng support đang chọn ở Sản phẩm mua kèm (mặc định 1%, theo cấu hình khai phá đã lưu), hiển thị đường ngưỡng và trạng thái đạt/chưa đạt cho từng phạm vi. Đây là đối chiếu support của các luật đã đếm lại, không khai phá lại hoặc xác nhận luật đạt cả confidence và lift.
 
 ## Dữ liệu và chạy toàn bộ pipeline
 
@@ -111,9 +113,11 @@ python -m ruff check app.py src tests
 - `src/dashboard/icons/`: SVG Lucide cục bộ kèm giấy phép; không dùng CDN.
 - `notebooks/`: notebook phân tích; chạy bằng kernel của cùng môi trường Python, sau khi chuẩn bị dữ liệu cần thiết.
 - `results/metrics/`, `results/figures/`: bảng tổng hợp và biểu đồ.
-- `reports/*.md`: phương pháp, kết quả và hạn chế theo từng phần.
+- `reports/*_methodology.md`: phương pháp và quy ước đầu vào/đầu ra.
+- [Kết quả tiền xử lý](reports/data_processing_results.md), [phân cụm](reports/clustering_results.md), [Association](reports/association_results.md), [luật theo phân khúc](reports/cluster_association_results.md).
+- [Đánh giá tổng hợp](reports/evaluation_results.md), [phụ lục kỹ thuật](reports/evaluation_technical_appendix.md), [kiểm chứng bàn giao](reports/handoff_verification.md).
+- Phân tích theo khách: [đối chiếu](reports/cluster_contrast_results.md), [độ bền](reports/cluster_robustness_results.md), [tần suất mua](reports/cluster_diagnostics_results.md).
 - `reports/final_report/main.pdf`: báo cáo cuối kỳ; nguồn LaTeX chỉ giữ cục bộ.
-- `AGENTS.md`: quy định làm việc và phân công nhóm.
 
 Dữ liệu gốc, dữ liệu đã xử lý, môi trường ảo, `.review/`, `.local-notes/`, nguồn LaTeX và ZIP LaTeX không được commit. Một bản clone không có dữ liệu cá nhân là có chủ ý; người chạy phải tải CSV và tạo lại đầu vào trước khi tra cứu khách.
 

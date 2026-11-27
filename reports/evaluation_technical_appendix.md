@@ -1,4 +1,4 @@
-# PHỤ LỤC KỸ THUẬT: KIỂM CHỨNG VÀ PHÂN TÍCH BỔ SUNG
+# Phụ lục kỹ thuật đánh giá
 
 ## 1. Dữ liệu và cơ sở đối chiếu
 
@@ -22,17 +22,7 @@ Tỷ lệ đồng thuận sau ghép nhãn giữa K-Means và Agglomerative là 3
 
 ### 3.1. Kết quả đo theo ngưỡng support
 
-**Bảng PL1. Thời gian khai phá tập phổ biến trong phép đo gốc của nhóm, đơn vị giây**
-
-| Ngưỡng support | Apriori (bitmap) | Apriori (classic) | FP-Growth |
-| --- | --- | --- | --- |
-| 0,003 | 6,820824 | 68,913103 | 25,085167 |
-| 0,005 | 1,53881 | 12,60327 | 6,952194 |
-| 0,0075 | 0,972495 | 6,755494 | 4,017399 |
-| 0,01 | 0,492141 | 3,510938 | 2,770555 |
-| 0,015 | 0,276494 | 0,877654 | 1,632837 |
-| 0,02 | 0,195768 | 0,404197 | 0,848662 |
-| 0,03 | 0,163482 | 0,123556 | 0,359421 |
+Bảng thời gian và bộ nhớ theo từng ngưỡng nằm trong [kết quả Association](association_results.md).
 
 Thời gian chỉ bao gồm bước khai phá tập phổ biến. Apriori bitmap và FP-Growth được đo ba lần tại mỗi ngưỡng. Apriori truyền thống được đo một lần tại support 0,3% do quy tắc dừng lặp khi lần đầu vượt 15 giây; các ngưỡng còn lại được đo ba lần. Giá trị tổng hợp là trung vị của các lượt đo hiện có.
 
@@ -86,18 +76,11 @@ Khi phân tầng đồng thời theo số mã hàng và số hóa đơn, không 
 
 Cụm và luật đều được xác định từ cùng dữ liệu, còn một số tiêu chí khảo sát được lựa chọn sau khi quan sát kết quả. Các phân tích trên vì vậy có vai trò khám phá; việc suy luận xác nhận cần được thực hiện trên dữ liệu độc lập với thiết kế định trước.
 
-## 6. Tính nhất quán của thông tin phiên bản
+## 6. Trạng thái kiểm chứng cuối cùng
 
-Thông tin đầu vào tại `clustering_selection.json` có 4 mã băm chưa trùng với các tệp được đối chiếu:
+`results/evaluation/overall_status.json` ghi trạng thái `verified`: ba bước đánh giá hoàn tất, 24 kiểm thử đạt và không có cảnh báo provenance. `team_audit/status.json` ghi 71/71 điều kiện đạt; 28/28 cấu hình phân cụm khớp khi tái tạo. Đây là trạng thái của lượt thực nghiệm được lưu, không phải kết quả chạy lại trong lần biên tập tài liệu.
 
-- `results/metrics/clustering_feature_config.json`.
-- `results/metrics/clustering_experiment_config.json`.
-- `results/metrics/clustering_experiments.csv`.
-- `results/metrics/clustering_seed_stability.csv`.
-
-Kết quả chạy lại từ dữ liệu gốc vẫn khớp các chỉ số và hồ sơ cụm. Lượt tái tạo đầy đủ chuỗi phân cụm tạo ra bộ thông tin phiên bản nhất quán. Điều này phân biệt khả năng tái tạo số liệu với tính đồng bộ của mã băm trong bộ kết quả đã lưu.
-
-Các giá trị mã băm kỳ vọng, mã băm thực tế và trạng thái so sánh được lưu trong `results/evaluation/team_audit/selection_hash_provenance.csv`. Trạng thái tổng hợp vẫn ghi nhận cảnh báo nguồn gốc tệp; cảnh báo chưa được xem là đã xử lý chỉ dựa trên việc số liệu trùng khớp.
+Thông tin cấu hình và mã băm chi tiết nằm trong các JSON kết quả; phép đối chiếu hash của bước chọn mô hình nằm trong `results/evaluation/team_audit/selection_hash_provenance.csv`. Khi tạo kết quả ở môi trường khác, cần đọc lại trạng thái thay vì mặc định mọi cảnh báo đều đã xử lý.
 
 ## 7. Giới hạn của bằng chứng
 

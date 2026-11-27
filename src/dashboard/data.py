@@ -41,6 +41,15 @@ def metadata(relative):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def product_names():
+    frame = csv(METRICS + "product_names.csv")
+    return frame.set_index("StockCode").Description.to_dict()
+
+
+def itemset_name(value, names):
+    return " + ".join(names.get(code, f"Chưa có tên ({code})") for code in str(value).split())
+
+
 def named_profiles(config_id):
     frame = csv(METRICS + "clustering_final_comparison_profiles.csv")
     frame = frame.loc[frame.config_id.eq(config_id)].copy()
