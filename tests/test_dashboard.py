@@ -144,6 +144,12 @@ class DashboardAppTests(unittest.TestCase):
         app.button(key="nav_1").click().run()
         app.selectbox(key="algorithm").set_value("Agglomerative").run()
         app.button(key="nav_3").click().run()
+        compared = app.dataframe[0].value
+        self.assertEqual(
+            compared["Đạt ngưỡng support?"].tolist(),
+            compared["Support (%)"].ge(2.0).map({True: "Đạt", False: "Chưa đạt"}).tolist(),
+        )
+        self.assertTrue(any("Ngưỡng support đối chiếu: 2%" in i.value for i in app.markdown))
         pairs = (
             data.comparison()[["antecedent", "consequent"]]
             .drop_duplicates()

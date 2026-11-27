@@ -12,9 +12,47 @@
 }
 [data-testid="stMain"] .st-key-cleaning_explanation [data-testid="stMarkdown"] p,
 [data-testid="stMain"] .st-key-cleaning_explanation [data-testid="stMarkdown"] li {
-    color: #334155;
-    font-size: 15px;
+    color: #1E293B;
+    font-size: 17px;
     line-height: 1.7;
+}
+/* Scope larger explanatory copy to the data-cleaning section. */
+[data-testid="stMain"] .st-key-cleaning_explanation [class*="st-key-cleaning_step_"] {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+    border-radius: 12px;
+    padding: 22px 24px;
+}
+[data-testid="stMain"] .st-key-cleaning_explanation [class*="st-key-cleaning_step_"] strong {
+    color: #0F172A;
+    font-size: 18px;
+    font-weight: 650;
+}
+[data-testid="stMain"] .st-key-cleaning_explanation [data-testid="stCaptionContainer"] p {
+    color: #475569;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.65;
+}
+[data-testid="stMain"] .st-key-cleaning_explanation .note-title { font-size: 18px; }
+[data-testid="stMain"] .st-key-cleaning_explanation .note-body {
+    color: #1E293B;
+    font-size: 17px;
+    line-height: 1.75;
+}
+.metric-comparison { width: 100%; overflow-x: auto; border: 1px solid #CBD5E1; border-radius: 12px; margin: 12px 0 20px; background: #FFF; }
+.metric-comparison table { width: 100%; min-width: 860px; border-collapse: collapse; color: #334155; }
+.metric-comparison thead th { padding: 20px 18px; background: #F1F5F9; font-size: 16px; font-weight: 650; line-height: 1.5; text-align: right; border-bottom: 1px solid #CBD5E1; }
+.metric-comparison tbody td, .metric-comparison tbody th { padding: 24px 18px; font-size: 19px; font-weight: 400; text-align: right; border-bottom: 1px solid #E2E8F0; font-variant-numeric: tabular-nums; }
+.metric-comparison th:first-child { text-align: left; }
+.metric-comparison tbody tr:last-child > * { border-bottom: none; }
+.metric-comparison .metric-best { background: #F0FDFA; color: #115E59; }
+.metric-comparison .metric-best strong { font-size: inherit; font-weight: 800; }
+.metric-comparison:focus-visible { outline: 2px solid #0F766E; outline-offset: 3px; }
+@media (max-width: 767px) {
+    [data-testid="stMain"] .st-key-cleaning_explanation [class*="st-key-cleaning_step_"] {
+        padding: 16px;
+    }
 }
 [data-testid="stMain"] .st-key-cleaning_explanation [data-testid="stMarkdownContainer"] h4 {
     color: #115E59;

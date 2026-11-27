@@ -27,7 +27,17 @@ def table(frame):
     st.dataframe(frame, hide_index=True, use_container_width=True, row_height=40)
 
 
-def chart(frame, x, y, mark="bar", color=None, height=290, xtype="nominal"):
+def chart(
+    frame,
+    x,
+    y,
+    mark="bar",
+    color=None,
+    height=290,
+    xtype="nominal",
+    horizontal=False,
+    threshold=None,
+):
     axis = {"labelAngle": -15 if x == "Tháng" else 0, "labelLimit": 180, "titlePadding": 15}
     if x in ("Nhóm khách hàng", "Phạm vi"):
         axis.update(
@@ -41,6 +51,14 @@ def chart(frame, x, y, mark="bar", color=None, height=290, xtype="nominal"):
         "y": {"field": y, "type": "quantitative"},
         "tooltip": [{"field": c} for c in frame.columns],
     }
+    if horizontal:
+        encoding["x"] = {"field": y, "type": "quantitative"}
+        encoding["y"] = {
+            "field": x,
+            "type": xtype,
+            "sort": "-x",
+            "axis": {"labelLimit": 320, "title": None},
+        }
     if color:
         encoding["color"] = {
             "field": color,
@@ -59,25 +77,34 @@ def chart(frame, x, y, mark="bar", color=None, height=290, xtype="nominal"):
                 ]
             },
         }
-    st.vega_lite_chart(
-        frame,
-        {
-            "mark": {"type": mark, "color": "#087f75", "tooltip": True},
-            "encoding": encoding,
-            "height": height,
-            "config": {
-                "axis": {
-                    "labelFontSize": 13,
-                    "titleFontSize": 14,
-                    "labelColor": "#475569",
-                    "titleColor": "#334155",
-                    "gridColor": "#E2E8F0",
-                },
-                "legend": {"labelFontSize": 13, "labelColor": "#334155"},
+    spec = {
+        "mark": {"type": mark, "color": "#087f75", "tooltip": True},
+        "encoding": encoding,
+        "height": height,
+        "config": {
+            "axis": {
+                "labelFontSize": 13,
+                "titleFontSize": 14,
+                "labelColor": "#475569",
+                "titleColor": "#334155",
+                "gridColor": "#E2E8F0",
             },
+            "legend": {"labelFontSize": 13, "labelColor": "#334155"},
         },
-        use_container_width=True,
-    )
+    }
+    if threshold is not None:
+        spec["layer"] = [
+            {"mark": spec.pop("mark"), "encoding": spec.pop("encoding")},
+            {
+                "data": {"values": [{"Ngưỡng support (%)": threshold}]},
+                "mark": {"type": "rule", "color": "#B45309", "strokeDash": [6, 4], "size": 2},
+                "encoding": {
+                    "y": {"field": "Ngưỡng support (%)", "type": "quantitative", "title": y},
+                    "tooltip": [{"field": "Ngưỡng support (%)", "type": "quantitative"}],
+                },
+            },
+        ]
+    st.vega_lite_chart(frame, spec, use_container_width=True)
 
 
 page = ui.sidebar()
@@ -114,8 +141,16 @@ def overview():
     with b, st.container(border=True):
         st.subheader("Sản phẩm được mua nhiều")
         top = data.csv(data.METRICS + "top_products.csv").nlargest(10, "units")
-        top = top.rename(columns={"StockCode": "Mã sản phẩm", "units": "Số đơn vị mua"})
-        chart(top[["Mã sản phẩm", "Số đơn vị mua"]], "Mã sản phẩm", "Số đơn vị mua")
+        names = data.product_names()
+        top["Tên sản phẩm"] = top.StockCode.map(lambda code: data.itemset_name(code, names))
+        top = top.rename(columns={"units": "Số đơn vị mua"})
+        chart(
+            top[["Tên sản phẩm", "Số đơn vị mua"]],
+            "Tên sản phẩm",
+            "Số đơn vị mua",
+            height=370,
+            horizontal=True,
+        )
         ui.note(
             "Xếp hạng theo tổng Quantity. Mua số lượng lớn trong một hóa đơn chưa đồng nghĩa xuất hiện trong nhiều giỏ."
         )
@@ -179,6 +214,30 @@ def segments():
             "R thấp: mua gần đây hơn. F cao: mua nhiều lần hơn. M cao: tổng giá trị mua lớn hơn. "
             "Mã cụm không có thứ hạng và có thể mang ý nghĩa khác nhau khi đổi k hoặc thuật toán."
         )
+    st.subheader(f"So sánh hai thuật toán tại k = {k}")
+    comparison = []
+    for name in ["K-Means", "Agglomerative"]:
+        _, result, _ = data.clustering_result(name, k)
+        if result.customers != metrics.customers:
+            raise ValueError("Hai thuật toán không có cùng số khách hàng để so sánh.")
+        comparison.append(
+            {
+                "Thuật toán": name,
+                "Số cụm (k)": k,
+                "Silhouette ↑": result.silhouette,
+                "Davies–Bouldin ↓": result.davies_bouldin,
+                "Calinski–Harabasz ↑": result.calinski_harabasz,
+                "Thời gian phân cụm (giây) ↓": result.fit_seconds,
+            }
+        )
+    ui.metric_comparison(pd.DataFrame(comparison))
+    ui.note(
+        f"Cùng {count(metrics.customers)} khách hàng, đặc trưng log-RFM đã chuẩn hóa và k = {k}. "
+        "Silhouette và Calinski–Harabasz càng cao càng tốt; Davies–Bouldin càng thấp càng tốt. "
+        "Thời gian là số đo đã lưu, chỉ tính bước phân cụm, phụ thuộc máy và lần chạy. "
+        "Giá trị in đậm tốt hơn theo chiều mũi tên; các giá trị bằng nhau sau làm tròn đều được in đậm. "
+        "Cần đọc cùng quy mô và đặc điểm cụm trước khi chọn mô hình."
+    )
     st.subheader("Tra cứu khách hàng")
     if k != 2:
         ui.note(
@@ -296,7 +355,7 @@ def recommendations():
         return
     for row in result.head(5).itertuples():
         st.markdown(
-            f'<div class="rule"><small>KHI GIỎ CÓ {html.escape(str(row.antecedent))}</small><br>'
+            f'<div class="rule"><small>KHI GIỎ CÓ {html.escape(str(row.antecedent_desc))}</small><br>'
             f"<b>{icons.svg('arrow-right')}{html.escape(str(row.consequent_desc))}</b><br>"
             f"Support {row.support:.2%} · Confidence {row.confidence:.2%} · Lift {row.lift:.2f} · "
             f"{count(row.count)} giỏ hỗ trợ</div>",
@@ -340,31 +399,66 @@ def compare():
         "Đối chiếu trên cùng nội dung luật để phân biệt mức đồng mua với ảnh hưởng của quy mô nhóm.",
     )
     union = data.comparison()
+    parameters = data.metadata(
+        data.METRICS + "cluster_association/cluster_association_summary.json"
+    )["parameters"]
+    mined_support = float(parameters["min_support"])
+    support_percent = float(st.session_state.get("min_support", mined_support * 100))
+    support_threshold = support_percent / 100
+    ui.note(
+        f"Ngưỡng support đối chiếu: {support_percent:g}% — dùng mức đang chọn tại “Sản phẩm mua kèm”, "
+        f"mặc định theo ngưỡng khai phá đã lưu {mined_support:.0%}. "
+        "Đường nét đứt màu cam biểu thị ngưỡng này. Thay bộ lọc chỉ đối chiếu kết quả đã lưu, không khai phá lại."
+    )
     pairs = (
         union[["antecedent", "consequent"]]
         .drop_duplicates()
         .sort_values(["antecedent", "consequent"])
     )
     options = list(pairs.itertuples(index=False, name=None))
+    names = data.product_names()
     chosen = st.selectbox(
-        "Luật cần so sánh", options, key="comparison_rule", format_func=lambda p: f"{p[0]} → {p[1]}"
+        "Luật cần so sánh",
+        options,
+        key="comparison_rule",
+        format_func=lambda p: (
+            f"{data.itemset_name(p[0], names)} → {data.itemset_name(p[1], names)}"
+        ),
     )
     subset = union.loc[union.antecedent.eq(chosen[0]) & union.consequent.eq(chosen[1])].copy()
     subset["Phạm vi"] = subset.group.map(data.GROUPS)
     subset["Support (%)"] = subset.support * 100
     subset["Confidence (%)"] = subset.confidence * 100
+    subset["Đạt ngưỡng support?"] = subset.support.ge(support_threshold).map(
+        {True: "Đạt", False: "Chưa đạt"}
+    )
     a, b = st.columns(2)
     with a, st.container(border=True):
-        chart(subset, "Phạm vi", "Support (%)", height=280)
+        chart(
+            subset[["Phạm vi", "n_baskets", "joint_count", "Support (%)", "Đạt ngưỡng support?"]],
+            "Phạm vi",
+            "Support (%)",
+            height=280,
+            threshold=support_percent,
+        )
     with b, st.container(border=True):
         chart(subset, "Phạm vi", "Confidence (%)", height=280)
     table(
         subset[
-            ["Phạm vi", "n_baskets", "joint_count", "Support (%)", "Confidence (%)", "lift"]
+            [
+                "Phạm vi",
+                "n_baskets",
+                "joint_count",
+                "Support (%)",
+                "Đạt ngưỡng support?",
+                "Confidence (%)",
+                "lift",
+            ]
         ].rename(columns={"n_baskets": "Tổng hóa đơn", "joint_count": "Giỏ hỗ trợ", "lift": "Lift"})
     )
     ui.note(
         "Support = số giỏ chứa đủ hai vế / tổng hóa đơn của phạm vi tương ứng. Một luật không đạt ngưỡng ở nhóm nhỏ vẫn có thể xuất hiện trong dữ liệu nhóm đó."
+        " Đạt ngưỡng support chỉ nói về độ phổ biến; để đạt bộ lọc luật còn phải xét confidence và lift."
     )
     ui.note(
         "Danh sách gồm các luật đã được đếm lại trên bốn phạm vi; một số luật hiển thị có thể dưới ngưỡng khai phá của từng nhóm."

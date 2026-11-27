@@ -25,6 +25,36 @@ FILTER_KEYS = (
 )
 
 
+def metric_comparison(frame):
+    """Render a large comparison table; arrow headers define the preferred direction."""
+    displayed = frame.round(4)
+    best = {}
+    for column in frame.columns:
+        if column.endswith("↑"):
+            best[column] = displayed[column].max()
+        elif column.endswith("↓"):
+            best[column] = displayed[column].min()
+    headers = "".join(f'<th scope="col">{html.escape(column)}</th>' for column in frame.columns)
+    rows = []
+    for values in displayed.itertuples(index=False, name=None):
+        cells = []
+        for index, (column, value) in enumerate(zip(frame.columns, values)):
+            label = f"{value:.4f}" if column in best else html.escape(str(value))
+            if column in best and value == best[column]:
+                cells.append(f'<td class="metric-best"><strong>{label}</strong></td>')
+            elif index == 0:
+                cells.append(f'<th scope="row">{label}</th>')
+            else:
+                cells.append(f"<td>{label}</td>")
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    st.markdown(
+        '<div class="metric-comparison" tabindex="0" role="region" '
+        'aria-label="So sánh chỉ số phân cụm"><table>'
+        f"<thead><tr>{headers}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>",
+        unsafe_allow_html=True,
+    )
+
+
 def setup():
     icon_css = ""
     for index, name in enumerate(PAGES.values()):

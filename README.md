@@ -30,6 +30,14 @@ Nếu Streamlit hỏi email trong lần chạy đầu, để trống và nhấn 
 
 Dashboard không huấn luyện lại khi chuyển trang hoặc thay bộ lọc. Nhãn cụm không có thứ hạng và không tương ứng giữa các cấu hình. Tên mô tả chỉ phản ánh đặc điểm chung; Monetary chưa trừ hoàn trả. Luật mua kèm dùng K-Means k = 2 đã chọn cho dự án.
 
+Trang Phân khúc khách hàng có bảng đối chiếu K-Means và Agglomerative tại cùng k đang chọn (2–8), trên log-RFM đã chuẩn hóa: Silhouette, Davies–Bouldin, Calinski–Harabasz và thời gian phân cụm đã lưu. Thời gian không bao gồm tiền xử lý hay tính metric và phụ thuộc môi trường thực nghiệm.
+
+Trang So sánh phân khúc dùng ngưỡng support đang chọn ở Sản phẩm mua kèm (mặc định 1%, theo cấu hình khai phá đã lưu), hiển thị đường ngưỡng và trạng thái đạt/chưa đạt cho từng phạm vi. Đây là đối chiếu support của các luật đã đếm lại, không khai phá lại hoặc xác nhận luật đạt cả confidence và lift.
+
+Nhãn sản phẩm dùng `results/metrics/product_names.csv`, chỉ gồm mã và tên sản phẩm, không chứa giao dịch hay định danh khách. Sau khi tạo lại dữ liệu sạch, cập nhật danh mục bằng `python -m src.dashboard.catalog`. Mỗi mã dùng mô tả xuất hiện nhiều nhất; nếu bằng nhau, chọn theo thứ tự chữ cái. Biểu đồ xếp hạng vẫn tính riêng theo mã sản phẩm.
+
+Danh mục tên sản phẩm được tạo cục bộ, không đi kèm bản cập nhật mã nguồn. Trước khi mở dashboard lần đầu từ bản clone, tải dữ liệu gốc theo hướng dẫn bên dưới, rồi chạy `python -m src.data.preprocessing` và `python -m src.dashboard.catalog` để tạo tệp này. Các phần khác cần đầu vào cục bộ tiếp tục theo thứ tự pipeline bên dưới.
+
 ## Dữ liệu và chạy toàn bộ pipeline
 
 Tải CSV từ [Online Retail trên Kaggle](https://www.kaggle.com/datasets/tunguz/online-retail). Tạo thư mục nếu chưa có:

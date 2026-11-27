@@ -103,7 +103,7 @@ def render_processing(profile):
             title, reason = CLEANING_STEPS.get(
                 row.step, (row.step, "Chưa có mô tả cho bước xử lý này.")
             )
-            with st.container(border=True):
+            with st.container(border=True, key=f"cleaning_step_{index}"):
                 st.markdown(f"**{index}. {title} · Tách {number(row.removed)} dòng**")
                 st.write(reason)
                 st.caption(
