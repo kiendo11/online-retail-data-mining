@@ -1,6 +1,8 @@
-﻿# Data Processing — quy tắc và giao diện bàn giao
+# Phương pháp tiền xử lý dữ liệu
 
-Chạy từ thư mục gốc bằng `python -m src.data.preprocessing`. Mặc định đọc CSV CP1252; ngày nguồn có dạng tháng/ngày/năm, ví dụ `12/1/10 8:26`. Pipeline xác thực tên/thứ tự 8 cột trước khi xử lý. Không cần cài thêm thư viện; dùng CSV vì requirements hiện tại chưa có engine Parquet.
+## 1. Đầu vào và kiểu dữ liệu
+
+Chạy từ thư mục gốc bằng `python -m src.data.preprocessing`. Mặc định đọc CSV CP1252; ngày nguồn có dạng tháng/ngày/năm, ví dụ `12/1/10 8:26`. Pipeline xác thực tên/thứ tự 8 cột trước khi xử lý. Dùng CSV vì môi trường chưa có engine Parquet.
 
 | Thuộc tính | Ý nghĩa và kiểm tra |
 |---|---|
@@ -14,6 +16,8 @@ Chạy từ thư mục gốc bằng `python -m src.data.preprocessing`. Mặc đ
 | Country | Quốc gia gắn giao dịch, không đủ để suy luận nơi cư trú của khách; giữ null nếu thiếu. |
 | LineAmount | Quantity * UnitPrice, không làm tròn từng dòng; giá trị mua hàng gộp. |
 
+## 2. Quy tắc làm sạch
+
 Các bước loại tuần tự, mỗi dòng chỉ nhận lý do đầu tiên:
 
 1. Dòng trùng hoàn toàn theo 8 cột sau chuẩn hóa: giữ bản đầu. Giả định đây là ghi lặp; không thể xác minh hoàn toàn nếu không có line ID. Không gộp các dòng cùng InvoiceNo/StockCode khác giá hoặc số lượng.
@@ -25,14 +29,16 @@ Các bước loại tuần tự, mỗi dòng chỉ nhận lý do đầu tiên:
 
 Không loại dòng chỉ vì thiếu CustomerID, Description hoặc Country; không impute CustomerID. Không thay đổi outlier hoặc chuẩn hóa thang đo. `results/metrics/cleaning_audit.csv` ghi số lượng theo từng bước; `data_profile.json` có SHA256 dữ liệu gốc, phiên bản thư viện, missing và kiểm tra liên kết. Các cờ trong raw_anomalies chồng lấp; không cộng thành tổng dòng loại.
 
+## 3. Đầu ra và tích hợp
+
 Đầu ra `data/processed/cleaned_transactions.csv`: 8 cột gốc + LineAmount, ngày ISO. Khi đọc: `pd.read_csv(path, dtype={'InvoiceNo':'string','StockCode':'string','CustomerID':'string'}, parse_dates=['InvoiceDate'])`. CustomerID trống là null, không phải khách hàng mới. Nhóm Clustering lọc CustomerID notna trước bước RFM; nhóm Association giữ cả hóa đơn thiếu khách và tự xây dựng tập sản phẩm duy nhất theo hóa đơn. Không diễn giải LineAmount là doanh thu ròng sau hoàn trả.
 
 `data/processed/excluded_transactions.csv` là dữ liệu cục bộ đã chuẩn hóa, chứa SourceRow (số dòng CSV tính cả header) và ExclusionReason. Không commit cả hai CSV. Báo cáo kết quả chỉ chứa thống kê tổng hợp; không sao chép dữ liệu giao dịch vào notebook. Số khách theo quốc gia có thể đếm một khách ở nhiều quốc gia.
 
-Chạy notebook với Jupyter hoặc nbclient. Kiểm thử tích hợp dùng chính dataset cục bộ: `python -m unittest discover -s tests -v`. Chạy pipeline trước để kiểm tra round-trip file xuất. Báo cáo `reports/data_processing_results.md` và chín PNG được tái tạo mỗi lần chạy. Cần chạy ở thư mục gốc; tùy chọn CLI `--input`, `--output-dir`, `--encoding` hỗ trợ đường dẫn tương đối.
+## 4. Tái lập và giới hạn
+
+Notebook: `notebooks/01_data_processing.ipynb`. Kiểm thử dùng CSV gốc thực tế; môi trường và lệnh kiểm thử tại [README](../README.md). Báo cáo kết quả và chín PNG được tái tạo khi chạy module; tùy chọn CLI `--input`, `--output-dir`, `--encoding` hỗ trợ đường dẫn tương đối.
 
 Các giới hạn: chưa xác minh nguyên nhân mọi giá trị âm/0; chưa phân biệt đầy đủ hàng hóa, voucher và nghiệp vụ thủ công; không có line ID để xác minh dòng trùng; không thể suy ra khách hàng thiếu; nhiều mô tả cho một sản phẩm; kỳ cuối chỉ tới 09/12/2011. Những giới hạn này cần được ghi nhận trong kết quả mô hình sau này.
-
-Kiểm chứng thực tế: pipeline và notebook đã thực thi, 4/4 unittest tích hợp đạt trên CSV gốc. Notebook chỉ lưu kết quả tổng hợp và biểu đồ. Trên môi trường Windows hiện tại, nbclient cần thư mục runtime tạm và biến `JUPYTER_ALLOW_INSECURE_WRITES=true` theo tiến trình do thao tác đặt ACL bị từ chối; không thay đổi cấu hình Jupyter toàn cục. Biến này không cần cho pipeline Python.
 
 Kết quả còn cần lưu ý: 42 hóa đơn có nhiều timestamp, không có hóa đơn nào có nhiều CustomerID đã biết; 217 StockCode có nhiều Description. Pipeline giữ nguyên các quan hệ nguồn. Thống kê tháng đếm hóa đơn trong từng tháng; không mặc định cộng số hóa đơn các kỳ sẽ bằng số hóa đơn toàn tập nếu nguồn có hóa đơn trải qua nhiều kỳ.

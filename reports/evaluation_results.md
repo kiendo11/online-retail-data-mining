@@ -1,4 +1,4 @@
-# ĐÁNH GIÁ KẾT QUẢ KHAI PHÁ DỮ LIỆU ONLINE RETAIL
+# Tổng hợp đánh giá kết quả
 
 ## 1. Mục tiêu và phương pháp đánh giá
 
@@ -230,29 +230,14 @@ Trong các luật tìm được ở giai đoạn đầu, 47,68% tiếp tục vư
 
 Sự khác biệt giữa hai kết quả cho thấy một luật có thể duy trì liên hệ đồng mua nhưng không còn đạt ngưỡng support. Danh sách luật vì thế cần được cập nhật khi cơ cấu giỏ hàng thay đổi. Đây là khảo sát độ ổn định trên dữ liệu lịch sử; hiệu quả của hệ thống gợi ý trong triển khai tương lai chưa được đo trong thực nghiệm này.
 
-## 6. Các ràng buộc thực tế ngoài dữ liệu
+## 6. Giới hạn và hướng phát triển
 
-### 6.1. Tồn kho và khả năng cung ứng
+- Chưa có nhãn phân khúc chuẩn; dữ liệu chỉ từ một nhà bán lẻ và một cửa sổ thời gian. Monetary chưa trừ hoàn trả, ngoại lệ được giữ và một phần giao dịch thiếu định danh.
+- Cụm và luật được hình thành từ cùng dữ liệu; kiểm tra tái lập xác nhận tính nhất quán tính toán, không xác nhận giá trị ứng dụng. Phân tích theo khách và kiểm soát tần suất mua được trình bày trong [phụ lục kỹ thuật](evaluation_technical_appendix.md).
+- Chưa có tồn kho, giá vốn, khuyến mãi hoặc mức tiếp xúc với gợi ý. Không suy ra lợi nhuận, tác động doanh thu hay quan hệ nhân quả chỉ từ support, confidence và lift.
+- Hướng phát triển là đánh giá ngoài mẫu theo thời gian với mô hình đối chứng; cần thử nghiệm có đối chứng để xác minh tác động kinh doanh.
 
-Bộ dữ liệu không cung cấp số lượng tồn kho hoặc thời điểm hết hàng. Một tổ hợp có mức đồng mua cao chỉ có thể được sử dụng cho bán chéo khi các sản phẩm liên quan còn sẵn. Bên cạnh đó, việc không ghi nhận một sản phẩm trong giỏ có thể liên quan đến khả năng cung ứng. Thông tin giao dịch hiện tại chưa đủ để phân biệt ảnh hưởng này với nhu cầu của khách hàng.
-
-### 6.2. Chi phí và biên lợi nhuận
-
-Đơn giá bán chưa phản ánh đầy đủ giá vốn, chi phí lưu kho, vận chuyển và khuyến mãi. Vì vậy, luật có lift hoặc confidence cao chưa đủ để xác định tổ hợp mang lại lợi nhuận cao. Ứng dụng thực tế cần kết hợp mức liên hệ mua kèm với giá trị kinh tế của từng phương án bán hàng.
-
-### 6.3. Khuyến mãi và mức tiếp xúc chiến dịch
-
-Dữ liệu không có thông tin về chiến dịch khuyến mãi, sản phẩm từng được gợi ý hoặc mức tiếp xúc của khách hàng. Một số mối liên hệ đồng mua có thể chịu ảnh hưởng của hoạt động bán hàng tại thời điểm quan sát. Để xác định tác động của gợi ý hoặc khuyến mãi, cần bổ sung thông tin chiến dịch và thực nghiệm có nhóm đối chứng.
-
-## 7. Hạn chế và hướng phát triển
-
-Về dữ liệu, nghiên cứu sử dụng lịch sử giao dịch từ một nguồn và chỉ biểu diễn khách hàng bằng ba đặc trưng RFM. Các giá trị ngoại lệ được giữ lại; Monetary chưa trừ hoàn trả; một phần giao dịch thiếu định danh. Việc loại bản ghi trùng dựa trên giả định ghi lặp do dữ liệu không có mã định danh riêng cho từng dòng. Những đặc điểm này có thể ảnh hưởng đến hồ sơ khách hàng và khả năng khái quát hóa kết quả.
-
-Về thực nghiệm, số cụm và ngưỡng khai phá mới được khảo sát trong một lưới hữu hạn. Kiểm tra khởi tạo chưa bao quát biến động dữ liệu, còn xu hướng phân cụm chưa được kiểm tra trực tiếp bằng một phương pháp chuyên biệt. Các phân tích khác biệt giữa phân khúc mang tính khám phá do cụm và luật cùng được xác định từ dữ liệu quan sát. Kiểm tra tái lập xác nhận tính nhất quán của kết quả tính toán, còn chất lượng ứng dụng cần được đánh giá theo mục tiêu sử dụng.
-
-Hướng phát triển gồm mở rộng đặc trưng khách hàng, khảo sát cửa sổ thời gian khác nhau và bổ sung dữ liệu tồn kho, chi phí, khuyến mãi. Nếu phát triển hệ thống gợi ý, cần xây dựng mô hình đối chứng, chia dữ liệu theo thời gian trước các bước học và lựa chọn tham số, sau đó đánh giá trên dữ liệu ngoài mẫu. Thử nghiệm kinh doanh có đối chứng là bước cần thiết để đo ảnh hưởng đến tỷ lệ mua hoặc lợi nhuận.
-
-## 8. Kết luận
+## 7. Kết luận
 
 K-Means trên log-RFM chuẩn hóa tạo ra hai phân khúc có quy mô đủ lớn và hồ sơ hành vi khác nhau rõ ràng về trung vị RFM. Kết quả ổn định đối với các khởi tạo đã thử, đồng thời vẫn tồn tại các điểm chồng lấn ở ranh giới. Agglomerative đạt kết quả thuận lợi hơn trên một số chỉ số nội tại, cho thấy lựa chọn thuật toán cần gắn với nhiều tiêu chí.
 
@@ -260,7 +245,7 @@ Các cách triển khai Apriori và FP-Growth cho kết quả nhất quán khi s
 
 Khai phá theo phân khúc giúp làm rõ các tổ hợp vượt ngưỡng ở từng nhóm khách hàng. Tuy nhiên, quy mô nhóm, tần suất mua và cách chọn ngưỡng có ảnh hưởng lớn đến kết quả so sánh. Các phát hiện hiện tại hỗ trợ phân tích hành vi và xây dựng giả thuyết ứng dụng; lợi ích về chất lượng gợi ý, doanh thu hoặc lợi nhuận cần được xác minh bằng thực nghiệm tiếp theo.
 
-## 9. Nguồn số liệu và tài liệu tham chiếu
+## 8. Nguồn số liệu
 
 Các bảng số liệu được tổng hợp từ kết quả thực nghiệm trong `results/metrics/` và kết quả kiểm chứng trong `results/evaluation/`. Thiết kế đánh giá được mô tả trong [phương pháp đánh giá thực nghiệm](evaluation_methodology.md). Cấu hình, cách đo và các phân tích bổ sung được trình bày trong [phụ lục kỹ thuật](evaluation_technical_appendix.md).
 

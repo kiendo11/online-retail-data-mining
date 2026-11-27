@@ -1,14 +1,8 @@
-# PHƯƠNG PHÁP ĐÁNH GIÁ THỰC NGHIỆM
+# Phương pháp đánh giá thực nghiệm
 
-## 1. Mục tiêu nghiên cứu
+## 1. Mục tiêu
 
-Đánh giá thực nghiệm được thực hiện nhằm xác định chất lượng phân cụm khách hàng, tính nhất quán và hiệu năng của các thuật toán khai phá luật kết hợp, đồng thời phân tích khả năng mô tả hành vi mua hàng khi kết hợp hai phương pháp. Ba câu hỏi nghiên cứu được xem xét gồm:
-
-1. Các nhóm khách hàng hình thành từ đặc trưng RFM có mức độ gắn kết, phân tách và khả năng diễn giải như thế nào?
-2. Các cách triển khai Apriori và FP-Growth có tạo ra kết quả nhất quán trên cùng dữ liệu và ngưỡng khai phá hay không, và chi phí thực thi khác nhau ra sao?
-3. Luật kết hợp theo phân khúc khác luật toàn cục ở mức nào, và kết luận chịu ảnh hưởng như thế nào bởi quy mô nhóm, ngưỡng hỗ trợ và thời gian quan sát?
-
-Nghiên cứu sử dụng đánh giá định lượng kết hợp phân tích hồ sơ khách hàng và ý nghĩa của các luật. Khả năng tái tạo kết quả tính toán được xem xét riêng với chất lượng mô hình và giá trị ứng dụng.
+Đánh giá chất lượng và khả năng diễn giải các phân khúc RFM; tính nhất quán, hiệu năng của các cài đặt Apriori/FP-Growth; khác biệt giữa luật toàn cục và luật theo phân khúc. Khả năng tái tạo tính toán được kiểm tra riêng với chất lượng mô hình và hiệu quả ứng dụng.
 
 ## 2. Dữ liệu và đơn vị phân tích
 

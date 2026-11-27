@@ -1,66 +1,59 @@
-# Association Rule Mining: actual run
+# Kết quả khai phá luật kết hợp
 
-```json
-{
-  "input_sha256": "2ac81de9f7512e98346a3157c7e86f7f413bbb275e1464a67cc62745bac8d10b",
-  "python": "3.13.7",
-  "pandas": "2.3.3",
-  "numpy": "2.5.4",
-  "n_baskets": 19773,
-  "n_items": 3913,
-  "supports": [
-    0.003,
-    0.005,
-    0.0075,
-    0.01,
-    0.015,
-    0.02,
-    0.03
-  ],
-  "confidences": [
-    0.3,
-    0.4,
-    0.5,
-    0.6,
-    0.7
-  ],
-  "repeats": 3,
-  "reference": {
-    "min_support": 0.01,
-    "min_confidence": 0.5,
-    "min_lift": 1.0
-  },
-  "reference_itemsets": 2007,
-  "reference_rules": 882,
-  "reference_same_stem_share": 0.0329,
-  "all_identical": true,
-  "all_recounts_ok": true,
-  "classic_budget_seconds": 300,
-  "classic_unfinished_supports": []
-}
-```
+Nguồn: `results/metrics/association/`. Phương pháp và tham số: [phương pháp khai phá luật](association_methodology.md).
 
-## Benchmark (median seconds; peak tracemalloc MB)
+## 1. Cấu hình và kết quả tham chiếu
 
- min_support  seconds_Apriori (bitmap)  seconds_Apriori (classic)  seconds_FP-Growth  peak_mb_Apriori (bitmap)  peak_mb_Apriori (classic)  peak_mb_FP-Growth  itemsets
-      0.0030                      6.82                      68.91              25.09                    288.75                        NaN             173.15    174563
-      0.0050                      1.54                      12.60               6.95                     43.88                     166.43             148.22     17080
-      0.0075                      0.97                       6.76               4.02                     17.20                      82.94             109.95      4506
-      0.0100                      0.49                       3.51               2.77                     11.70                      52.15              86.63      2007
-      0.0150                      0.28                       0.88               1.63                      9.30                      18.51              60.50       757
-      0.0200                      0.20                       0.40               0.85                      8.80                       8.42              43.52       389
-      0.0300                      0.16                       0.12               0.36                      8.56                       1.37              22.36       142
+- 19.773 giỏ hóa đơn, 3.913 mã sản phẩm; giữ cả hóa đơn thiếu CustomerID.
+- Support tối thiểu 1%, confidence tối thiểu 50%, lift tối thiểu 1; vế phải một sản phẩm.
+- 2.007 tập phổ biến và 882 luật. Ba cài đặt trả cùng tập phổ biến và số đếm ở cả bảy mức support; các mẫu đếm lại đều khớp.
+- Phiên bản thư viện, mã băm và cấu hình chi tiết nằm trong `association_summary.json`.
 
-## Basket-definition sensitivity at the reference setting
+## 2. Thời gian khai phá tập phổ biến
 
-            variant  n_baskets  itemsets  rules  min_support  min_confidence  min_lift  rule_jaccard_vs_all_invoices
-       all_invoices      19773      2007    882         0.01             0.5       1.0                      1.000000
-   at_least_2_items      18273      2493   1234         0.01             0.5       1.0                      0.714749
-known_customer_only      18402      1041    325         0.01             0.5       1.0                      0.347098
+Đơn vị giây; trung vị ba lượt đo, riêng Apriori cổ điển ở 0,3% đo một lượt do vượt ngưỡng dừng lặp 15 giây. Không gồm đọc CSV, dựng giỏ hoặc sinh luật.
 
-## Figure observations
+| Support | Tập phổ biến | Apriori bitmap | Apriori cổ điển | FP-Growth |
+| --- | --- | --- | --- | --- |
+| 0.3% | 174563 | 6.82 | 68.91 | 25.09 |
+| 0.5% | 17080 | 1.54 | 12.60 | 6.95 |
+| 0.75% | 4506 | 0.97 | 6.76 | 4.02 |
+| 1% | 2007 | 0.49 | 3.51 | 2.77 |
+| 1.5% | 757 | 0.28 | 0.88 | 1.63 |
+| 2% | 389 | 0.20 | 0.40 | 0.85 |
+| 3% | 142 | 0.16 | 0.12 | 0.36 |
 
-- `association_runtime.png`: Fastest implementation per tested support: Apriori (bitmap) at 6 of 7, Apriori (classic) at 1 of 7. These timings belong to specific implementations (bitmap counting, pure-Python FP-tree, per-basket scan), not to the algorithms in general.
-- `association_memory.png`: tracemalloc counts Python allocations only; the bitmap index and the FP-tree are included. Memory of the classic scan is measured only where its run took under 15 s.
-- `association_itemsets.png`: 142 itemsets at 3.0% up to 174,563 at 0.3%. Every algorithm that finished returned the same itemsets and counts at every tested support.
-- `association_rules_heatmap.png`: rule count falls as either threshold rises; largest cell is 526,056 rules (support 0.3%, confidence 0.3). Counts include rules with lift <= 1; see rule_counts.csv for the lift > 1 column.
+Apriori bitmap có thời gian thấp nhất ở sáu mức; Apriori cổ điển thấp nhất tại 3%. FP-Growth nhanh hơn bản cổ điển ở các mức từ 1% trở xuống. Đây là kết quả của các cài đặt và môi trường đã đo, không phải thứ hạng chung của thuật toán.
+
+## 3. Bộ nhớ đỉnh
+
+Đơn vị MB, đo bằng `tracemalloc` trong lượt riêng; chỉ phản ánh cấp phát Python được theo dõi. Không có phép đo Apriori cổ điển tại 0,3%.
+
+| Support | Apriori bitmap | Apriori cổ điển | FP-Growth |
+| --- | --- | --- | --- |
+| 0.3% | 288.75 | Chưa đo | 173.15 |
+| 0.5% | 43.88 | 166.43 | 148.22 |
+| 0.75% | 17.20 | 82.94 | 109.95 |
+| 1% | 11.70 | 52.15 | 86.63 |
+| 1.5% | 9.30 | 18.51 | 60.50 |
+| 2% | 8.80 | 8.42 | 43.52 |
+| 3% | 8.56 | 1.37 | 22.36 |
+
+## 4. Độ nhạy và độ ổn định
+
+| Định nghĩa giỏ | Số giỏ | Tập phổ biến | Luật | Jaccard luật so với toàn bộ |
+| --- | --- | --- | --- | --- |
+| Toàn bộ hóa đơn | 19.773 | 2.007 | 882 | 1,0000 |
+| Ít nhất hai sản phẩm | 18.273 | 2.493 | 1.234 | 0,7147 |
+| Hóa đơn có CustomerID | 18.402 | 1.041 | 325 | 0,3471 |
+
+- Số luật tăng mạnh khi giảm ngưỡng: tại support 0,3% và confidence 30% có 526.056 luật trước lọc lift. Lưới đầy đủ nằm trong `rule_counts.csv`.
+- Mỗi luật tham chiếu có trung vị 103 khách đã biết hỗ trợ; 229/882 luật có hơn nửa số hóa đơn hỗ trợ thiếu CustomerID.
+- Hai nửa thời gian gồm 9.886 và 9.887 giỏ, tạo 927 và 2.552 luật; Jaccard khoảng 0,1455. Khoảng 47,68% luật đầu kỳ tiếp tục vượt toàn bộ ngưỡng ở cuối kỳ.
+- Lift cao cần được đọc cùng support, số giỏ và số khách; đây chưa phải đánh giá hiệu quả gợi ý ngoài mẫu.
+
+Chi tiết đối chiếu theo khách và thời gian nằm trong `robustness_summary.json`, `rules_customer_support.csv` và `rules_temporal_holdout.csv`. Hình kết quả nằm trong `results/figures/association/`.
+
+## 5. Tái lập
+
+Chạy `python -m src.association.experiments`, sau đó `python -m src.association.robustness` trên dữ liệu sạch. Thứ tự tạo đầu vào và kiểm thử tại [README](../README.md).

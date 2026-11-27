@@ -1,4 +1,4 @@
-# Clustering khách hàng — phương pháp, kết quả và bàn giao
+# Kết quả phân cụm khách hàng
 
 ## Dữ liệu và phương pháp
 
@@ -38,7 +38,7 @@ k=2..8 đã thử. Agglomerative nhỉnh hơn Silhouette và DBI; K-Means có CH
 K-Means được chọn vì hồ sơ hai nhóm thể hiện khác biệt rõ về hành vi mua,
 cả hai nhóm có quy mô đáng kể và kết quả ít nhạy với khởi tạo đã kiểm tra.
 Tỷ lệ nhóm cân đối hơn chỉ là yếu tố hỗ trợ, không phải bằng chứng quyết định riêng.
-Hiệu quả luật kết hợp trong từng nhóm chưa được kiểm chứng ở bước này.
+Phân tích luật theo nhóm được trình bày riêng trong [kết quả tích hợp](cluster_association_results.md).
 
 RFM chuẩn hóa không log đạt Silhouette cao hơn (K-Means k=2: 0,897762),
 nhưng chia 25/4309 khách. Cách chia nhóm nhỏ đặc biệt có thể hữu ích cho mục tiêu khác;
@@ -81,45 +81,13 @@ K-Means log k=2 chạy thêm seed 0,21,84 có ARI khoảng 0,99907 so với seed
 không có cảnh báo fit hoặc chạm giới hạn vòng lặp trong các lần chạy đã ghi nhận.
 Kiểm tra seed không thay thế kiểm tra ổn định theo thời gian hoặc lấy mẫu dữ liệu.
 
-## Hình dùng cho báo cáo
+## Tái lập và đầu ra
 
-Các hình trong results/figures có PNG 300 dpi và SVG, mã tạo trong src/clustering:
+Chạy từ tiền xử lý đến lựa chọn mô hình bằng `python -m src.pipeline --to-step src.clustering.selection`. Notebook: `notebooks/02_clustering.ipynb`. Hướng dẫn cài đặt và kiểm thử tại [README](../README.md).
 
-- clustering_rfm_log1p_comparison: lý do xem xét biến đổi; hai hàng có thang x khác nhau.
-- clustering_experiment_metrics: metrics theo k, đọc riêng từng không gian đặc trưng.
-- clustering_final_profiles: số khách và mean/median RFM gốc của hai ứng viên.
-- clustering_final_overlap: bảng chéo nhãn trên cùng khách.
-- clustering_final_overlap_profiles: hồ sơ các nhóm đồng thuận/bất đồng sau đối sánh nhãn.
-
-## Tái lập và bàn giao
-
-Từ thư mục gốc, trong môi trường đã cài requirements:
-
-```powershell
-python -m src.data.preprocessing
-python -m src.clustering.rfm
-python -m src.clustering.features
-python -m src.clustering.experiments
-python -m src.clustering.selection
-python -m unittest discover -s tests -v
-```
-
-Notebook notebooks/02_clustering.ipynb trình bày kết quả tổng hợp. Bước selection
-kiểm tra hash đầu vào, refit hai ứng viên để đối chiếu phân hoạch, kiểm tra độ phủ
-khách hàng và đọc lại file nhãn đã xuất. Quyết định được ghi riêng trong
-results/metrics/clustering_selection.json; final_selection=null ở config thực nghiệm
-là trạng thái lịch sử của bước chạy lưới, không phải quyết định cuối.
-
-Kiểm chứng trên dữ liệu cục bộ: 13/13 unittest đạt; notebook đã thực thi và
-xác thực định dạng. Tests bao gồm độ phủ mọi khách, RFM/profile đối chiếu dữ liệu,
-metrics tính lại, nhãn bàn giao khớp cấu hình và phép so sánh không đổi khi đảo mã cụm.
-ARI giữa hai thuật toán là 0,55024: dù đồng thuận 87,29%, ranh giới vẫn khác đáng kể.
-
-File cục bộ data/processed/customer_segments.csv gồm CustomerID,cluster,
-mỗi khách một dòng. Không commit hoặc push file dữ liệu. Quý tái tạo bằng code
-cùng phiên bản và đọc CustomerID dạng string, ghép giao dịch với nhãn bằng
-many-to-one. Giao dịch thiếu CustomerID không có nhãn; không tự gán cụm hoặc loại
-chúng khỏi khai phá luật toàn cục. Nhãn cụm không được ghép theo thứ tự dòng.
+- Quyết định cuối: `results/metrics/clustering_selection.json`; bảng đối chiếu: `clustering_final_comparison_metrics.csv` và `clustering_final_comparison_profiles.csv`.
+- Hình RFM, metric theo k, hồ sơ cụm và bảng chéo nhãn: `results/figures/clustering_*.png` và SVG tương ứng.
+- Nhãn khách cục bộ: `data/processed/customer_segments.csv`, mỗi CustomerID một dòng; không đưa lên Git. Đọc CustomerID dạng chuỗi và ghép many-to-one, không ghép theo vị trí dòng.
 
 ## Hạn chế
 
