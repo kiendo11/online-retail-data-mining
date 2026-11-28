@@ -1,0 +1,3 @@
+min_intercluster_distance,max_intracluster_diameter,dunn,config_id,algorithm,k,customers
+0.02278666554371324,8.012646833835475,0.002843837500423786,log1p_standardized_kmeans_k2,kmeans,2,4334
+0.08206031954814291,7.7268386540701846,0.010620167344236814,log1p_standardized_agglomerative_k2,agglomerative,2,4334

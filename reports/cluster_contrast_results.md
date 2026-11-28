@@ -1,15 +1,15 @@
-# Clustering + ARM: so sánh hai cụm không phụ thuộc ngưỡng, trên giỏ theo khách
+# So sánh phân khúc trên giỏ theo khách hàng
 
 *Tài liệu được sinh tự động bởi `src/association/cluster_contrast_report.py` từ `results/metrics/cluster_contrast/`. Mọi số liệu là kết quả đo thực tế của lần chạy đã ghi.*
 
 ## 1. Vì sao cần phân tích này
 
-Báo cáo trước (`cluster_association_results.md`) so sánh **tập luật vượt ngưỡng** của hai cụm. Kết quả bị ngưỡng chi phối: phần lớn luật “chỉ có ở một cụm” chỉ là dưới ngưỡng ở cụm kia.
-Phân tích này bỏ ngưỡng: mỗi itemset và mỗi luật được **đo ở cả hai cụm** và so sánh bằng kiểm định, đồng thời kiểm soát hai nguồn gây nhiễu đã phát hiện được trong dữ liệu.
+[Phân tích theo hóa đơn](cluster_association_results.md) so sánh **tập luật vượt ngưỡng** của hai cụm. Kết quả bị ngưỡng chi phối: phần lớn luật “chỉ có ở một cụm” chỉ là dưới ngưỡng ở cụm kia.
+Mỗi itemset và luật trong tập ứng viên được đo ở cả hai cụm, kể cả khi không đạt ngưỡng riêng của một cụm. Tập ứng viên vẫn được chọn bằng ngưỡng support trên dữ liệu khách gộp chung; các phép so sánh có thêm phân tầng và hiệu chỉnh cơ hội mua.
 
 ## 2. Thiết kế
 
-- **Đơn vị: giỏ theo khách** (mỗi khách = tập mọi `StockCode` đã mua), 1,662 khách `engaged` và 2,672 khách `occasional`. Một khách thuộc đúng một cụm nên các khách độc lập với nhau và kiểm định 2×2 là hợp lệ.
+- **Đơn vị: giỏ theo khách** (mỗi khách = tập mọi `StockCode` đã mua), 1,662 khách `engaged` và 2,672 khách `occasional`. Mỗi khách thuộc một cụm; tính độc lập giữa các quan sát vẫn là giả định khi diễn giải kiểm định.
   Đây **không phải** định nghĩa giao dịch của các phần trước (hóa đơn), nên kết quả không so trực tiếp được về support.
 - **Tập đối tượng:** itemset độ dài 2 đến 3 phổ biến ở support khách ≥ 3% trên **toàn bộ khách có ID gộp chung** (không thiên về cụm nào), sau đó đo ở cả hai cụm. 1,254 itemset và 1,572 luật (confidence ≥ 0.5, lift ≥ 1.0, vế phải một item).
 - **Chỉ số cho itemset:** tỷ lệ khách trong từng cụm có itemset và odds ratio. **Cho luật A ⇒ B:** trong số khách đã mua A, tỷ lệ mua thêm B (P(B | A)) ở từng cụm và odds ratio giữa hai cụm.
@@ -54,14 +54,14 @@ Chọn số tầng quá ít để lại nhiễu: ở 10 tầng số itemset đư
 - Odds ratio thô trung vị: itemset 8.98, luật 2.65; sau phân tầng: itemset 1.66, luật 1.59. Phần lớn khác biệt thô giữa hai cụm biến mất hoặc co lại khi so các khách có cùng số mã.
 - Với **luật**, trong 1,341 luật đủ bằng chứng chỉ 7 luật (0.5%) có P(B | A) khác nhau rõ giữa hai cụm ở cùng mức số mã, và 0 luật theo chiều ngược lại. Nghĩa là khi một khách đã mua A, khả năng mua thêm B **nhìn chung giống nhau** giữa hai cụm.
 - Với **itemset**, 336 itemset vẫn phổ biến hơn rõ ở `engaged` ở cùng mức số mã; sau khi hiệu chỉnh cơ hội mua còn 121 (tất cả 121 itemset này đã nằm trong nhóm trước hiệu chỉnh).
-  Các itemset này vẫn chưa được giải thích; những khả năng chưa kiểm tra gồm số hóa đơn (tần suất mua) khác nhau ngoài số mã khác nhau, và việc tập itemset được lấy từ khách gộp chung nên nghiêng về mặt hàng phổ biến ở nhóm mua nhiều.
+  Chẩn đoán theo số hóa đơn được trình bày trong [kết quả kiểm soát tần suất mua](cluster_diagnostics_results.md). Tập ứng viên lấy từ khách gộp chung vẫn có thể nghiêng về sản phẩm phổ biến ở nhóm mua nhiều.
   Tập đối tượng như vậy có thể cũng làm itemset “occasional cao hơn” hiếm theo cách chọn, nên không nên đọc số 0 ở chiều đó như bằng chứng rằng `occasional` không có sở thích riêng.
 
 ![Luật](../results/figures/cluster_contrast/contrast_volcano_rules.png)
 
 ### Luật có P(B | A) khác nhau rõ giữa hai cụm (sau phân tầng theo số mã)
 
-| Vế trái | Vế phải | P(B|A) engaged | P(B|A) occasional | OR thô | OR hiệu chỉnh | KTC 95% | q | Khách có A (E / O) |
+| Vế trái | Vế phải | Confidence engaged | Confidence occasional | OR thô | OR hiệu chỉnh | KTC 95% | q | Khách có A (E / O) |
 |---|---|---|---|---|---|---|---|---|
 | ALARM CLOCK BAKELIKE GREEN | ALARM CLOCK BAKELIKE RED | 0.89 | 0.62 | 4.9 | 6.9 | 3.0 đến 15.8 | 0.007 | 241 / 81 |
 | JUMBO STORAGE BAG SUKI | JUMBO BAG VINTAGE DOILY | 0.64 | 0.20 | 7.2 | 4.3 | 2.2 đến 8.4 | 0.018 | 238 / 95 |
@@ -139,13 +139,13 @@ Hai phân tích dùng đơn vị khác nhau (hóa đơn và khách), nên đây 
 
 1. Ở mức **luật** (xác suất mua thêm B khi đã mua A), hai cụm nhìn chung **không khác biệt rõ** khi so các khách có cùng số mã (7/1,341 luật khác biệt). Kết quả này phù hợp với việc khác biệt về tập luật ở báo cáo trước chủ yếu đến từ ngưỡng và khối lượng mua, nhưng hai phân tích dùng đơn vị khác nhau (hóa đơn và khách) nên chưa chứng minh được điều đó.
 2. Ở mức **itemset** (mức độ phổ biến), khác biệt lớn phần lớn do khối lượng mua (100% itemset có odds ratio thô ≥ 1.5, còn 27% sau phân tầng, 10% sau khi thêm cơ hội mua). Phần còn lại cần kiểm tra thêm.
-3. Vì vậy chưa có bằng chứng rằng hai cụm RFM có xu hướng mua kèm khác nhau. Dữ liệu phù hợp với việc hai cụm khác nhau về **mua bao nhiêu** và **mua khi nào** nhiều hơn là về **mua gì cùng nhau**, nhưng 121 itemset vẫn phổ biến hơn rõ ở `engaged` khi chỉ kiểm soát số mã. Chẩn đoán bổ sung (`reports/cluster_diagnostics_results.md`) cho thấy phần này đi kèm với số hóa đơn mỗi khách, một biến gần với Frequency dùng để phân cụm, nên không loại trừ được khác biệt thật ở mức itemset. Đây là mô tả tương quan trong dữ liệu quan sát, không phải quan hệ nhân quả.
+3. Kết quả không đủ để khái quát rằng hai cụm RFM có xu hướng mua kèm giống hoặc khác nhau trong mọi cách chia. Dữ liệu phù hợp với việc hai cụm khác nhau về **mua bao nhiêu** và **mua khi nào** nhiều hơn là về **mua gì cùng nhau**, nhưng 121 itemset vẫn phổ biến hơn rõ ở `engaged` khi chỉ kiểm soát số mã. Chẩn đoán bổ sung (`reports/cluster_diagnostics_results.md`) cho thấy phần này đi kèm với số hóa đơn mỗi khách, một biến gần với Frequency dùng để phân cụm, nên không loại trừ được khác biệt thật ở mức itemset. Đây là mô tả tương quan trong dữ liệu quan sát, không phải quan hệ nhân quả.
 
 ## 9. Hạn chế
 
 - Chỉ hai cụm; nhãn tính trên toàn kỳ quan sát. Kết luận **không bền** với cách chia Agglomerative k=2 nếu chỉ phân tầng theo số mã (xem `reports/cluster_robustness_results.md`); số hóa đơn mỗi khách là biến gây nhiễu còn lại, và khi phân tầng thêm theo biến này phần khác biệt biến mất ở cả hai cách chia (`reports/cluster_diagnostics_results.md`). Vì số hóa đơn gần như là đặc trưng Frequency dùng để phân cụm, điều đó không chứng minh hai cụm mua kèm giống nhau.
 - Giỏ theo khách gộp mọi hóa đơn nên mất thứ tự thời gian; hai itemset cùng xuất hiện ở một khách không có nghĩa được mua cùng lúc.
-- Phân tầng theo số mã chỉ kiểm soát khối lượng mua gần đúng; số hóa đơn, giá trị mua và thời gian hoạt động chưa được kiểm soát (ngoài hiệu chỉnh cơ hội mua theo ngày ra mắt).
+- Phân tầng theo số mã chỉ kiểm soát khối lượng mua gần đúng; giá trị mua và thời gian hoạt động chưa được kiểm soát đầy đủ; số hóa đơn được khảo sát riêng trong [chẩn đoán tần suất mua](cluster_diagnostics_results.md).
 - Hiệu chỉnh cơ hội mua dùng lần mua cuối của khách, vốn liên quan đến Recency (đặc trưng dùng để phân cụm), nên là phân tích độ nhạy hơn là ước lượng không chệch.
 - Tập đối tượng lấy từ khách gộp chung ở support 3%; mặt hàng hiếm hoặc đặc trưng riêng của `occasional` có thể không lọt vào.
 - Nhiều phép thử đồng thời được hiệu chỉnh bằng Benjamini–Hochberg theo từng nhóm itemset hoặc luật; các luật chia sẻ vế trái hoặc vế phải nên không độc lập, và khoảng tin cậy dựa trên xấp xỉ chuẩn của logarit odds ratio.
