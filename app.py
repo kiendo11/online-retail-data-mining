@@ -309,17 +309,18 @@ def recommendations():
             "Sản phẩm đã có trong giỏ",
             available,
             key="basket",
-            format_func=lambda p: f"{p} · {descriptions[p]}",
+            format_func=lambda p: descriptions[p],
         )
         a, b, c = st.columns(3)
         support = (
             a.slider(
                 "Support tối thiểu (%)",
                 1.0,
-                10.0,
+                5.0,
                 1.0,
-                0.5,
+                0.01,
                 key="min_support",
+                format="%.2f",
                 help="Tỷ lệ hóa đơn chứa đồng thời sản phẩm ở cả hai vế của luật trong phạm vi đã chọn.",
             )
             / 100
@@ -353,7 +354,8 @@ def recommendations():
             "Không có luật phù hợp trong kết quả đã lưu. Hãy chọn thêm sản phẩm hoặc giảm bộ lọc về mức ban đầu."
         )
         return
-    for row in result.head(5).itertuples():
+    st.caption(f"Hiển thị {min(15, len(result))} luật đầu theo confidence và số giỏ hỗ trợ.")
+    for row in result.head(15).itertuples():
         st.markdown(
             f'<div class="rule"><small>KHI GIỎ CÓ {html.escape(str(row.antecedent_desc))}</small><br>'
             f"<b>{icons.svg('arrow-right')}{html.escape(str(row.consequent_desc))}</b><br>"
@@ -364,8 +366,7 @@ def recommendations():
     table(
         result[
             [
-                "antecedent",
-                "consequent",
+                "antecedent_desc",
                 "consequent_desc",
                 "count",
                 "support",
@@ -374,8 +375,7 @@ def recommendations():
             ]
         ].rename(
             columns={
-                "antecedent": "Giỏ có",
-                "consequent": "Mã mua kèm",
+                "antecedent_desc": "Giỏ có",
                 "consequent_desc": "Sản phẩm mua kèm",
                 "count": "Giỏ hỗ trợ",
             }
